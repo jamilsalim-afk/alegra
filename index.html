@@ -19,7 +19,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 h1,h2,h3{font-family:Quicksand,Nunito,sans-serif;line-height:1.1;margin:0}
 pre,.scroll{overflow-x:auto}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input,select,textarea{width:100%;min-height:44px;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:#5b3fa6}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
@@ -36,7 +38,8 @@ th{font-weight:700;color:var(--mute);font-size:13px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
-.gridDP{grid-template-columns:minmax(160px,210px) minmax(0,1fr)}@media(max-width:520px){.gridDP{grid-template-columns:1fr}}
+.gridDP{grid-template-columns:minmax(160px,210px) minmax(0,1fr)}@media(max-width:520px){.gridDP{grid-template-columns:minmax(0,1fr)}}
+.grid>*{min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
 .muted{color:var(--mute);font-size:14px}
@@ -54,12 +57,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <style>
 header{background:var(--soft);border-bottom:4px solid var(--purple)}
-header .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:14px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:14px}
+#quem{gap:8px}#quem .exAno select{min-height:38px}
+@media(max-width:600px){header .wrap{padding-top:12px;padding-bottom:10px}header .logo{font-size:40px}header .sub{font-size:10px;letter-spacing:1.5px}}
 .logo{font-family:Quicksand,sans-serif;font-weight:700;font-size:clamp(40px,8vw,60px);line-height:.9;letter-spacing:-1px}
 .logo b:nth-child(1),.logo b:nth-child(6){color:var(--pink)}.logo b:nth-child(2),.logo b:nth-child(5){color:var(--teal)}.logo b:nth-child(3),.logo b:nth-child(4){color:var(--purple)}
 .sub{color:var(--teal);font-weight:700;letter-spacing:.12em;font-size:13px;margin-top:12px}
 .exAno{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-weight:700;color:var(--purple)}.exAno select{width:auto;padding:4px 8px;font-weight:700}
+#rodape{border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--mute)}
+#rodape .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+body.travado #rodape{display:none}
 #status{font-size:13px;display:flex;align-items:center;gap:6px}
+#status.err{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:var(--bg);color:var(--red);border:1px solid var(--red);border-radius:10px;padding:10px 12px;box-shadow:0 4px 16px #0003}
 #status i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
 #status.ok i{background:var(--teal)}#status.local i{background:#e0a100}#status.err i{background:var(--red)}
 #demo{background:light-dark(#fff3c4,#3a300a);color:light-dark(#5a4500,#ffe08a);font-size:14px;padding:8px 0}
@@ -72,9 +81,8 @@ section.view>h2{font-size:28px;margin-bottom:16px}
 </style>
 <header><div class="wrap">
   <div><h1 class="logo" aria-label="Alegra"><b>a</b><b>l</b><b>e</b><b>g</b><b>r</b><b>a</b></h1><div class="sub">SAÚDE INFANTIL · CONTROLE FINANCEIRO</div></div>
-  <div style="display:grid;gap:6px;justify-items:end">
-    <div id="status"><i></i><span>Carregando dados…</span></div>
-    <div id="quem" class="row hide" style="font-size:14px"><label class="exAno">Ano<select id="exAno" title="Ano de trabalho: as telas mostram só este ano"></select></label><span id="quemNome"></span><button id="instalar2" class="sm hide" type="button" title="Instalar o Financeiro Alegra neste aparelho">Instalar app</button><button id="sair" class="sm" type="button">Sair</button></div>
+  <div>
+    <div id="quem" class="row hide" style="font-size:14px"><label class="exAno">Ano<select id="exAno" title="Ano de trabalho: as telas mostram só este ano"></select></label><button id="instalar2" class="sm hide" type="button" title="Instalar o Financeiro Alegra neste aparelho">Instalar app</button><button id="sair" class="sm" type="button">Sair</button></div>
   </div>
 </div></header>
 <style>
@@ -378,6 +386,7 @@ html{scroll-padding-top:64px}
   </div>
 </section>
 </main>
+<footer id="rodape"><div class="wrap"><div id="status"><i></i><span>Carregando dados…</span></div><span id="quemNome"></span></div></footer>
 
 <datalist id="dlForma"></datalist><datalist id="dlCli"></datalist><datalist id="dlCat"></datalist><datalist id="dlCartao"></datalist>
 <style>
