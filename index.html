@@ -113,7 +113,9 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
 .calc .l{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 .calc .big{font-family:Quicksand,sans-serif;font-size:clamp(32px,6vw,46px);font-weight:700;line-height:1}
 .calc hr{border:0;border-top:1px solid #fff;opacity:.3;width:100%;margin:6px 0}
-.hint{font-size:13px;color:var(--mute);min-height:18px}
+.hint{font-size:13px;color:var(--mute);min-height:18px}.hint:empty{display:none}
+.gridPag{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));align-items:end}@media(max-width:600px){.gridPag{grid-template-columns:1fr 1fr;gap:10px}.gridPag select,.gridPag input{padding-left:10px!important;padding-right:4px!important;font-size:15px}}
+.acoes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;align-items:stretch}.acoes>button{width:100%;min-height:46px;margin:0;justify-content:center;text-align:center}.acoes>span{grid-column:1/-1}
 </style>
 <section class="view" id="v-atendimento">
   <h2 id="aTitle">Novo recebimento</h2>
@@ -137,16 +139,14 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
         </div>
       </div>
       <div class="card" style="display:grid;gap:12px">
-        <div class="grid">
+        <div class="grid gridPag">
           <label>Forma de pagamento<select id="aForma"></select></label>
           <label id="aParcL" class="hide">Parcelas<select id="aParc"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option></select></label>
-          <label id="aAntL" class="chk hide" style="grid-column:1/-1"><input type="checkbox" id="aAntec">Pagamento antecipado (antecipação da maquininha)</label>
-          <div class="hint" id="aTaxaAviso" style="grid-column:1/-1"></div>
           <label>Situação<select id="aStatus"><option value="pago">Pago</option><option value="pendente">Pendente (a receber)</option></select></label>
-        </div>
-        <div class="grid" style="align-items:end">
           <label>Documento emitido<select id="aDoc"><option value="nenhum">Nenhum</option><option value="recibo">Recibo</option><option value="nfe">Nota fiscal (NF-e)</option></select></label>
           <label id="aRecDataL" class="hide">Data de emissão<input type="date" id="aRecData"></label>
+          <label id="aAntL" class="chk hide" style="grid-column:1/-1"><input type="checkbox" id="aAntec">Pagamento antecipado (antecipação da maquininha)</label>
+          <div class="hint" id="aTaxaAviso" style="grid-column:1/-1"></div>
         </div>
         <label>Observações<textarea id="aObs" rows="3" placeholder="Qualquer observação sobre este recebimento"></textarea></label>
         <div class="row"><button class="pri" type="submit" id="aSave">Salvar recebimento</button><button type="button" id="aCancel" class="hide">Cancelar edição</button><span id="aMsg" class="muted" role="status"></span></div>
@@ -241,7 +241,7 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
     <h3 style="font-size:20px;margin-bottom:8px">Histórico de fechamentos</h3>
     <div class="grid" style="margin-bottom:8px"><label>Profissional<select id="fxHProf"></select></label><label>Ano<input type="number" id="fxHAno" min="2000" max="2100"></label><label>Acerto<select id="fxHAc"><option value="">Todos</option><option value="pend">Acerto pendente</option><option value="pago">Acerto pago</option></select></label></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Nº</th><th>Profissional</th><th>Período</th><th>Fechado em</th><th class="n">Recebimentos</th><th class="n">Bruto</th><th class="n">Taxas</th><th class="n">Profissional</th><th class="n">Clínica</th><th>Acerto</th><th></th></tr></thead><tbody id="fxHist"></tbody><tfoot id="fxHFoot"></tfoot></table></div>
-    <div class="row" style="margin-top:12px"><button id="fxHPdf" class="pri">PDF do histórico</button><button id="fxHDrive">Gerar planilha do histórico no Drive</button><span id="fxHMsg" class="muted" role="status"></span></div>
+    <div class="row acoes" style="margin-top:12px"><button id="fxHPdf" class="pri">PDF do histórico</button><button id="fxHDrive">Gerar planilha do histórico no Drive</button><span id="fxHMsg" class="muted" role="status"></span></div>
   </div>
 </section>
 
@@ -291,7 +291,7 @@ html{scroll-padding-top:64px}
     <h3 style="font-size:20px;margin:24px 0 8px">Saídas por categoria</h3>
     <div class="scroll"><table class="stack"><thead><tr><th>Categoria</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rSaiBody"></tbody><tfoot id="rSaiFoot"></tfoot></table></div>
   </div>
-  <div class="row" style="margin-top:16px">
+  <div class="row acoes" style="margin-top:16px">
     <button id="rPdf" class="pri">Gerar PDF completo</button>
     <button id="rPdfRes" title="Só o resumo e os totais, sem a lista de atendimentos">Gerar PDF resumido (sem a lista)</button>
     <button id="rDrive">Gerar planilha no Google Drive</button>
@@ -365,7 +365,7 @@ html{scroll-padding-top:64px}
     <div class="card" style="display:grid;gap:10px;align-content:start">
       <h3>Onde ficam os dados</h3>
       <p id="dOnde" class="muted" style="margin:0"></p>
-      <div class="row"><button id="dReload">Atualizar dados agora</button><button id="dBackup" class="pri">Salvar backup no Drive</button></div>
+      <div class="row acoes"><button id="dReload">Atualizar dados agora</button><button id="dBackup" class="pri">Salvar backup no Drive</button></div>
       <div id="dMsg" class="muted" role="status"></div>
     </div>
     <div class="card soAdm" style="display:grid;gap:10px;align-content:start">
@@ -839,7 +839,7 @@ function mostrarComp(id){
     <p style="font-size:18px">Acerto: ${f.acertoPago?`<span class="badge ok">Pago em ${dataBR(f.acertoData)} · ${esc(f.acertoForma)}</span>`:'<span class="badge pend">Pendente</span>'} &nbsp; Valor: <b>${brl(T.clin)}</b></p>
     ${f.acertoPago||ehConf()?'':`<div class="grid noprint" style="align-items:end"><label>Data do pagamento<input type="date" id="fxAcData" value="${hoje()}"></label><label>Pago com<select id="fxAcForma"><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></label><button class="pri" type="button" data-fxpagar="${esc(f.id)}">Registrar pagamento do acerto</button></div>`}
     <div class="ass"><div>${esc(f.profNome||profNome(f.profId))}<br><span class="muted">Profissional</span></div><div>Alegra Saúde Infantil<br><span class="muted">Clínica</span></div></div>
-    <div class="row noprint" style="margin-top:20px"><button type="button" class="pri" data-fxpdf="${esc(f.id)}">Gerar PDF</button><button type="button" data-fxprint>Imprimir</button><button type="button" data-fxdrive="${esc(f.id)}">Gerar planilha no Drive</button><button type="button" data-fxcsv="${esc(f.id)}">Copiar (CSV)</button>${usuario&&usuario.admin?`<button type="button" class="del" data-fxreabrir="${esc(f.id)}">Reabrir (excluir fechamento)</button>`:''}<span class="muted" id="fxCMsg"></span></div>
+    <div class="row acoes noprint" style="margin-top:20px"><button type="button" class="pri" data-fxpdf="${esc(f.id)}">Gerar PDF</button><button type="button" data-fxprint>Imprimir</button><button type="button" data-fxdrive="${esc(f.id)}">Gerar planilha no Drive</button><button type="button" data-fxcsv="${esc(f.id)}">Copiar (CSV)</button>${usuario&&usuario.admin?`<button type="button" class="del" data-fxreabrir="${esc(f.id)}">Reabrir (excluir fechamento)</button>`:''}<span class="muted" id="fxCMsg"></span></div>
     <textarea id="fxCsvBox" class="hide noprint" rows="5" readonly></textarea>`;
   $('fxComp').classList.remove('hide');$('fxComp').scrollIntoView({behavior:'smooth',block:'start'});
 }
