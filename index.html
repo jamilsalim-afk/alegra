@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Financeiro Alegra</title>
+<meta name="theme-color" content="#5b3fa6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alegra">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Sistema de controle financeiro da Alegra Saúde Infantil: recebimentos com desconto em reais ou porcentagem, controle de recibo e NF-e, saídas com foto da nota fiscal, nome do paciente e do responsável, profissionais, porcentagens e taxas da maquininha. Fechamento de caixa por profissional com comprovante do acerto. Acesso com usuário e senha. Relatórios mensais e anuais por profissional, paciente, forma de pagamento, taxa e data. Parecido com um livro-caixa ou planilha de repasse.">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +36,7 @@ th{font-weight:700;color:var(--mute);font-size:13px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.gridDP{grid-template-columns:minmax(160px,210px) minmax(0,1fr)}@media(max-width:520px){.gridDP{grid-template-columns:1fr}}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
 .muted{color:var(--mute);font-size:14px}
@@ -68,7 +74,7 @@ section.view>h2{font-size:28px;margin-bottom:16px}
   <div><h1 class="logo" aria-label="Alegra"><b>a</b><b>l</b><b>e</b><b>g</b><b>r</b><b>a</b></h1><div class="sub">SAÚDE INFANTIL · CONTROLE FINANCEIRO</div></div>
   <div style="display:grid;gap:6px;justify-items:end">
     <div id="status"><i></i><span>Carregando dados…</span></div>
-    <div id="quem" class="row hide" style="font-size:14px"><label class="exAno">Ano<select id="exAno" title="Ano de trabalho: as telas mostram só este ano"></select></label><span id="quemNome"></span><button id="sair" class="sm" type="button">Sair</button></div>
+    <div id="quem" class="row hide" style="font-size:14px"><label class="exAno">Ano<select id="exAno" title="Ano de trabalho: as telas mostram só este ano"></select></label><span id="quemNome"></span><button id="instalar2" class="sm hide" type="button" title="Instalar o Financeiro Alegra neste aparelho">Instalar app</button><button id="sair" class="sm" type="button">Sair</button></div>
   </div>
 </div></header>
 <style>
@@ -85,6 +91,7 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
     <label>Senha<input id="lgPass" name="password" type="password" autocomplete="current-password" required></label>
     <label class="chk"><input type="checkbox" id="lgLembrar">Manter conectado neste aparelho</label>
     <button class="pri" id="lgBtn">Entrar</button>
+    <button type="button" id="instalar1" class="hide" style="width:100%;margin-top:8px">📲 Instalar aplicativo neste aparelho</button><div id="instDica" class="muted hide" style="font-size:13px;margin-top:8px"></div>
     <div id="lgMsg" class="muted" role="alert" style="min-height:20px"></div>
     <div id="lgDemo" class="hide" style="display:grid;gap:8px"><span class="muted">Demonstração: entre com qualquer usuário e senha e escolha o perfil para ver como cada um usa o sistema.</span>
       <label>Perfil (demonstração)<select id="lgPerfil"><option value="admin">Administrador</option><option value="gerencia">Gerência e lançamento</option><option value="conferencia">Conferência (primeiro profissional cadastrado)</option></select></label></div>
@@ -113,7 +120,7 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
   <form id="fAt" class="ficha" autocomplete="off">
     <div style="display:grid;gap:14px">
       <div class="card" style="display:grid;gap:12px">
-        <div class="grid">
+        <div class="grid gridDP">
           <label>Data<input type="date" id="aData" required></label>
           <label>Profissional<select id="aProf"></select></label>
           <div class="hint" id="aPctInfo" style="grid-column:1/-1"></div>
@@ -181,11 +188,6 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
       <label id="sCartaoL" class="hide">Qual cartão<input id="sCartao" list="dlCartao" placeholder="Ex.: Nubank final 1234"></label>
       <label>Situação<select id="sStatus"><option value="pago">Pago</option><option value="pendente">A pagar</option></select></label>
     </div>
-    <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0">
-      <legend class="muted">Este lançamento é</legend>
-      <label class="chk"><input type="radio" name="comp" id="sCompMes" value="mes" checked style="width:22px">Despesa do mês (entra no caixa da clínica)</label>
-      <label class="chk"><input type="radio" name="comp" id="sCompInfo" value="info" style="width:22px">Apenas informativo (para conhecimento e para o contador)</label>
-    </fieldset>
     <label>Foto ou PDF da nota fiscal<input type="file" id="sNf" accept="image/*,application/pdf"></label>
     <div id="sNfBox" class="row hide"><img id="sNfPrev" alt="Prévia da nota fiscal" style="max-height:120px;border-radius:8px;border:1px solid var(--line)"><span id="sNfTxt" class="muted"></span><button type="button" class="sm del" id="sNfRm">Remover nota</button></div>
     <label>Observações<textarea id="sObs" rows="3"></textarea></label>
@@ -287,7 +289,7 @@ html{scroll-padding-top:64px}
   <div class="scroll"><table class="stack"><thead><tr id="rHead"></tr></thead><tbody id="rBody"></tbody><tfoot id="rFoot"></tfoot></table></div>
   <div id="rSaiBox">
     <h3 style="font-size:20px;margin:24px 0 8px">Saídas por categoria</h3>
-    <div class="scroll"><table class="stack"><thead><tr><th>Categoria</th><th class="n">Qtd</th><th class="n">Despesas do mês</th><th class="n">Informativas</th></tr></thead><tbody id="rSaiBody"></tbody><tfoot id="rSaiFoot"></tfoot></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Categoria</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rSaiBody"></tbody><tfoot id="rSaiFoot"></tfoot></table></div>
   </div>
   <div class="row" style="margin-top:16px">
     <button id="rPdf" class="pri">Gerar PDF</button>
@@ -688,7 +690,7 @@ $('sNf').addEventListener('change',async()=>{const f=$('sNf').files[0];if(!f)ret
   try{nfNova=await prepArquivo(f);$('sMsg').textContent=''}catch(e){$('sMsg').textContent='Erro no arquivo: '+erroTxt(e);nfNova=null}nfMostrar()});
 $('sNfRm').onclick=()=>{nfNova=null;nfAtual=null;$('sNf').value='';nfMostrar()};
 function limparSaida(){
-  editSai=null;nfNova=null;nfAtual=null;$('fSai').reset();$('sData').value=hoje();$('sCompMes').checked=true;cartaoVis();nfMostrar();
+  editSai=null;nfNova=null;nfAtual=null;$('fSai').reset();$('sData').value=hoje();cartaoVis();nfMostrar();
   $('sTitle').textContent='Nova saída';$('sSave').textContent='Salvar saída';$('sCancel').classList.add('hide');
 }
 $('sCancel').onclick=limparSaida;
@@ -697,20 +699,20 @@ $('fSai').addEventListener('submit',async e=>{
   if(valor<=0){$('sMsg').textContent='Informe o valor.';return}
   const antigo=editSai?S.saidas.find(x=>x.id===editSai):null;
   const obj={id:editSai||uid(),data:$('sData').value||hoje(),descricao:$('sDesc').value.trim(),categoria:$('sCat').value.trim(),fornecedor:$('sForn').value.trim(),valor,
-    forma:$('sForma').value,cartao:/^Cartão/.test($('sForma').value)?$('sCartao').value.trim():'',status:$('sStatus').value,competencia:$('sCompInfo').checked?'info':'mes',
+    forma:$('sForma').value,cartao:/^Cartão/.test($('sForma').value)?$('sCartao').value.trim():'',status:$('sStatus').value,competencia:'mes',
     nfUrl:nfAtual?nfAtual.url:'',nfId:nfAtual?nfAtual.id:'',nfNome:nfAtual?nfAtual.nome:'',obs:$('sObs').value.trim(),criadoEm:antigo?antigo.criadoEm:Date.now()};
   $('sSave').disabled=true;
   if(nfNova&&ONLINE){$('sMsg').textContent='Enviando a nota fiscal ao Drive…';
     try{const ext=(nfNova.nome.match(/\.[^.]+$/)||[''])[0];const r=await gs('salvarArquivo',`NF ${obj.data} ${obj.descricao}${ext}`.replace(/[\\/:*?"<>|]/g,'-'),nfNova.mime,nfNova.b64);obj.nfUrl=r.url;obj.nfId=r.id;obj.nfNome=r.nome}
     catch(e){$('sSave').disabled=false;$('sMsg').textContent='Não enviou a nota: '+erroTxt(e);return}}
   const ok=await salvar('saidas',obj);$('sSave').disabled=false;
-  if(ok){const m=(editSai?'Saída atualizada: ':'Saída salva: ')+brl(valor)+(obj.competencia==='info'?' (informativa)':'');limparSaida();$('sMsg').textContent=m;setTimeout(()=>$('sMsg').textContent='',6000)}
+  if(ok){const m=(editSai?'Saída atualizada: ':'Saída salva: ')+brl(valor);limparSaida();$('sMsg').textContent=m;setTimeout(()=>$('sMsg').textContent='',6000)}
 });
 function editarSaida(id){
   const s=S.saidas.find(x=>x.id===id);if(!s)return;limparSaida();editSai=id;
   $('sData').value=s.data;$('sValor').value=numTxt(s.valor);$('sDesc').value=s.descricao||'';$('sCat').value=s.categoria||'';$('sForn').value=s.fornecedor||'';
   if(s.forma&&![...$('sForma').options].some(o=>o.value===s.forma))$('sForma').insertAdjacentHTML('beforeend',`<option>${esc(s.forma)}</option>`);
-  $('sForma').value=s.forma||'Pix';$('sCartao').value=s.cartao||'';$('sStatus').value=s.status||'pago';(s.competencia==='info'?$('sCompInfo'):$('sCompMes')).checked=true;$('sObs').value=s.obs||'';
+  $('sForma').value=s.forma||'Pix';$('sCartao').value=s.cartao||'';$('sStatus').value=s.status||'pago';$('sObs').value=s.obs||'';
   nfAtual=s.nfUrl?{url:s.nfUrl,id:s.nfId,nome:s.nfNome}:null;cartaoVis();nfMostrar();
   $('sTitle').textContent='Editar saída de '+dataBR(s.data);$('sSave').textContent='Salvar alterações';$('sCancel').classList.remove('hide');location.hash='saida';
 }
@@ -913,9 +915,9 @@ function renderRel(){
       if(f.status==='pendente')T.pend=r2(T.pend+x.base)})});
   const comSaidas=!pf&&!fo&&!rc&&!st&&!tp&&!pa&&!an;
   const sais=comSaidas?S.saidas.filter(s=>s.data>=de&&s.data<=ate):[];
-  const saiMes=r2(sais.filter(s=>s.competencia!=='info').reduce((a,s)=>a+num(s.valor),0)),saiInfo=r2(sais.filter(s=>s.competencia==='info').reduce((a,s)=>a+num(s.valor),0));
+  const saiMes=r2(sais.reduce((a,s)=>a+num(s.valor),0)),saiInfo=0;
   const saldo=r2(T.clin-saiMes);
-  const K=[['Recebimentos (bruto)',T.bruto],['Descontos',T.desc],['Taxas da máquina',T.taxa],['Antecipação',T.ant],['Líquido após as taxas',T.liq],['Repasse aos profissionais',T.prof],['Receita da clínica',T.clin],['Saídas do mês',saiMes],['Valor líquido da clínica',saldo,1],['A receber (pendente)',T.pend],['Saídas informativas',saiInfo],['Recebimentos no período',fichas.length,0,1],['Sem documento emitido',semRec,0,1]];
+  const K=[['Recebimentos (bruto)',T.bruto],['Descontos',T.desc],['Taxas da máquina',T.taxa],['Antecipação',T.ant],['Líquido após as taxas',T.liq],['Repasse aos profissionais',T.prof],['Receita da clínica',T.clin],['Saídas',saiMes],['Valor líquido da clínica',saldo,1],['A receber (pendente)',T.pend],['Recebimentos no período',fichas.length,0,1],['Sem documento emitido',semRec,0,1]];
   $('rKpis').innerHTML=K.map(([t,v,h,n])=>`<div${h?' class="hl"':''}><span class="muted" style="color:inherit">${t}</span><b>${n?v:brl(v)}</b></div>`).join('');
   const arr=[...grupos.values()].sort((a,b)=>(g==='dia'||g==='mes')?a.k.localeCompare(b.k):(g==='taxa'||g==='parc')?+a.k-+b.k:b.bruto-a.bruto);
   $('rGrpTitle').textContent='Por '+rotulo[g].toLowerCase()+' — '+titulo;
@@ -926,11 +928,11 @@ function renderRel(){
   const lin=a=>[a.qtd,a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin];
   $('rBody').innerHTML=arr.map(a=>`<tr><td>${esc(fmtChave(g,a.k))}</td>${lin(a).map((v,i)=>`<td class="n">${i?brl(v):v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="9" class="muted">Nenhum recebimento no período.</td></tr>';
   $('rFoot').innerHTML=arr.length?`<tr><td><b>Total</b></td>${lin(T).map((v,i)=>`<td class="n"><b>${i?brl(v):v}</b></td>`).join('')}</tr>`:'';
-  const cats=new Map();sais.forEach(s=>{const k=s.categoria||'(sem categoria)';if(!cats.has(k))cats.set(k,{k,n:0,mes:0,info:0});const C=cats.get(k);C.n++;C[s.competencia==='info'?'info':'mes']=r2(C[s.competencia==='info'?'info':'mes']+num(s.valor))});
+  const cats=new Map();sais.forEach(s=>{const k=s.categoria||'(sem categoria)';if(!cats.has(k))cats.set(k,{k,n:0,mes:0,info:0});const C=cats.get(k);C.n++;C.mes=r2(C.mes+num(s.valor))});
   const carr=[...cats.values()].sort((a,b)=>(b.mes+b.info)-(a.mes+a.info));
   $('rSaiBox').classList.toggle('hide',!comSaidas);
-  $('rSaiBody').innerHTML=carr.map(c=>`<tr><td>${esc(c.k)}</td><td class="n">${c.n}</td><td class="n">${brl(c.mes)}</td><td class="n">${brl(c.info)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nenhuma saída no período.</td></tr>';
-  $('rSaiFoot').innerHTML=carr.length?`<tr><td><b>Total</b></td><td class="n"><b>${sais.length}</b></td><td class="n"><b>${brl(saiMes)}</b></td><td class="n"><b>${brl(saiInfo)}</b></td></tr>`:'';
+  $('rSaiBody').innerHTML=carr.map(c=>`<tr><td>${esc(c.k)}</td><td class="n">${c.n}</td><td class="n">${brl(c.mes)}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Nenhuma saída no período.</td></tr>';
+  $('rSaiFoot').innerHTML=carr.length?`<tr><td><b>Total</b></td><td class="n"><b>${sais.length}</b></td><td class="n"><b>${brl(saiMes)}</b></td></tr>`:'';
   const det=[...fichas.map(f=>({t:'at',o:f})),...sais.map(s=>({t:'sai',o:s}))].sort((a,b)=>String(a.o.data).localeCompare(String(b.o.data)));
   $('rDetBody').innerHTML=det.map(({t,o})=>{if(t==='at'){const c=calcFicha(o);return`<tr><td>${dataBR(o.data)}</td><td>Recebimento</td><td>${esc(o.cli)}</td><td>${esc(profNome(o.profId))}</td><td>${esc(o.obs||'')}</td><td>${esc(formaTxt(o))}</td><td class="n">${brl(c.base)}</td><td class="n">${brl(r2(c.taxa+c.ant))}</td><td class="n">${brl(c.prof)}</td><td class="n">${brl(c.clin)}</td><td>${esc(docTxt(o))}</td></tr>`}
     return`<tr><td>${dataBR(o.data)}</td><td>${o.competencia==='info'?'Saída informativa':'Saída'}</td><td>${esc(o.descricao)}</td><td></td><td>${esc(o.categoria)}</td><td>${esc(o.forma)}${o.cartao?' · '+esc(o.cartao):''}</td><td class="n">${brl(o.valor)}</td><td class="n"></td><td class="n"></td><td class="n">${o.competencia==='info'?'—':brl(-num(o.valor))}</td><td></td></tr>`}).join('');
@@ -943,8 +945,8 @@ function relLinhas(){
   const L=[[`Alegra Saúde Infantil - Relatório por ${rotulo[R.g].toLowerCase()} - ${R.titulo}`],[filt.length?'Filtros: '+filt.join(' · '):'Sem filtros'],R.cols];
   R.arr.forEach(a=>L.push([fmtChave(R.g,a.k),a.qtd,a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin]));
   L.push(['Total',R.T.qtd,R.T.bruto,R.T.desc,R.T.taxa,R.T.ant,R.T.liq,R.T.prof,R.T.clin]);
-  if(R.sais.length){L.push([]);L.push(['Saídas por categoria','Qtd','Despesas do mês','Informativas']);R.carr.forEach(c=>L.push([c.k,c.n,c.mes,c.info]));}
-  L.push([]);L.push(['Receita da clínica',R.T.clin]);L.push(['Saídas do mês',R.saiMes]);L.push(['Valor líquido da clínica',R.saldo]);L.push(['Saídas informativas',R.saiInfo]);L.push(['Sem documento emitido',R.semRec]);
+  if(R.sais.length){L.push([]);L.push(['Saídas por categoria','Qtd','Valor']);R.carr.forEach(c=>L.push([c.k,c.n,c.mes]));}
+  L.push([]);L.push(['Receita da clínica',R.T.clin]);L.push(['Saídas',R.saiMes]);L.push(['Valor líquido da clínica',R.saldo]);L.push(['Sem documento emitido',R.semRec]);
   L.push([]);L.push(['Data','Tipo','Paciente / descrição','Responsável','Profissional','Categoria','Forma','Parcelas / cartão','Situação','Bruto','Desconto','Taxa %','Taxa máquina','Antecipação % a.m.','Antecipação','Líquido','% clínica','Profissional','Clínica','Documento','Data do documento','Nota fiscal','Observações']);
   [...R.fichas.map(f=>({t:'at',o:f})),...R.sais.map(s=>({t:'sai',o:s}))].sort((a,b)=>String(a.o.data).localeCompare(String(b.o.data))).forEach(({t,o})=>{
     if(t==='at'){const c=calcFicha(o);L.push([dataBR(o.data),'Recebimento',o.cli,o.resp||'',profNome(o.profId),'',o.forma,(+o.parcelas||1)+'x',o.status||'pago',c.bruto,c.desc,pctTxt(c.taxaPct),c.taxa,c.antPct?pctTxt(c.antPct):'',c.ant,c.liq,pctTxt(c.pct),c.prof,c.clin,DOC[docDe(o)],dataBR(o.reciboData),'',o.obs||''])}
@@ -988,15 +990,15 @@ function pdfRelatorio(){
   let h=`<p><b>Período:</b> ${esc(r.titulo)} · <b>Agrupado por:</b> ${esc(rotulo[r.g])}${pid?' · <b>Profissional:</b> '+esc(pid==='_clinica'?nomeClinica()+' (clínica)':profNome(pid)):''}${filt.length?' · '+esc(filt.join(' · ')):''}</p>`;
   if(pid&&pid!=='_clinica')h+=profBloco(pid);
   const res=[['Recebimentos (bruto)',r.T.bruto],['Descontos',r.T.desc],['Taxas das máquinas',r.T.taxa],['Antecipação',r.T.ant],['Líquido após as taxas',r.T.liq],['Parte dos profissionais',r.T.prof],['Parte da clínica',r.T.clin]];
-  if(r.sais.length||(!pid&&!ehConf()))res.push(['Saídas do mês',r.saiMes],['Valor líquido da clínica',r.saldo],['Saídas informativas (contador)',r.saiInfo]);
+  if(r.sais.length||(!pid&&!ehConf()))res.push(['Saídas',r.saiMes],['Valor líquido da clínica',r.saldo]);
   res.push(['A receber (pendente)',r.T.pend],['Recebimentos sem documento emitido',String(r.semRec)]);
   h+='<h3>Resumo</h3>'+pdfTab(['Item','Valor'],res,null,[1]);
   h+=`<h3>Por ${esc(rotulo[r.g].toLowerCase())}</h3>`+pdfTab(r.cols,r.arr.map(a=>[fmtChave(r.g,a.k),String(a.qtd),a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin]),r.arr.length?['Total',String(r.T.qtd),r.T.bruto,r.T.desc,r.T.taxa,r.T.ant,r.T.liq,r.T.prof,r.T.clin]:null,[1,2,3,4,5,6,7,8]);
-  if(r.sais.length)h+='<h3>Saídas por categoria</h3>'+pdfTab(['Categoria','Qtd','Despesas do mês','Informativas'],r.carr.map(c=>[c.k,String(c.n),c.mes,c.info]),['Total',String(r.sais.length),r.saiMes,r.saiInfo],[1,2,3]);
+  if(r.sais.length)h+='<h3>Saídas por categoria</h3>'+pdfTab(['Categoria','Qtd','Valor'],r.carr.map(c=>[c.k,String(c.n),c.mes]),['Total',String(r.sais.length),r.saiMes],[1,2]);
   const ls=[...r.fichas].sort((a,b)=>String(a.data).localeCompare(String(b.data))||(a.criadoEm||0)-(b.criadoEm||0));
   h+=`<h3>Livro-caixa — recebimentos (${ls.length})</h3>`+lcTabela(ls,r.T);
   if(r.sais.length){const ss=[...r.sais].sort((a,b)=>String(a.data).localeCompare(String(b.data)));
-    h+=`<h3>Livro-caixa — saídas (${ss.length})</h3>`+pdfTab(['N.º','Data','Descrição','Fornecedor','Categoria','Pago com','Tipo','Valor','Nota fiscal','Observações'],ss.map((o,i)=>[String(i+1),dataBR(o.data),o.descricao||'',o.fornecedor||'',o.categoria||'',(o.forma||'')+(o.cartao?' · '+o.cartao:''),o.competencia==='info'?'Informativa':'Do mês',num(o.valor),o.nfUrl?'Anexada':'—',o.obs||'']),['','Total','','','','','',r2(r.saiMes+r.saiInfo),'',''],[7],true)}
+    h+=`<h3>Livro-caixa — saídas (${ss.length})</h3>`+pdfTab(['N.º','Data','Descrição','Fornecedor','Categoria','Pago com','Valor','Nota fiscal','Observações'],ss.map((o,i)=>[String(i+1),dataBR(o.data),o.descricao||'',o.fornecedor||'',o.categoria||'',(o.forma||'')+(o.cartao?' · '+o.cartao:''),num(o.valor),o.nfUrl?'Anexada':'—',o.obs||'']),['','Total','','','','',r2(r.saiMes),'',''],[6],true)}
   const quem=ehConf()?'Relatório de conferência — '+profNome(usuario.profId):pid&&pid!=='_clinica'?'Relatório do profissional — '+profNome(pid):'Relatório financeiro';
   return{titulo:quem+' — '+r.titulo,corpo:h};
 }
@@ -1180,6 +1182,31 @@ $('fLogin').addEventListener('submit',async e=>{
   try{const u=await servidor('eu',[]);entrar(u)}catch(e){token='';gravarToken('');mostrarLogin(/SESSAO_EXPIRADA/.test(erroTxt(e))?'Sua sessão expirou. Entre de novo.':erroTxt(e))}
 })();
 }
+
+/* ================= aplicativo instalável (só no endereço do GitHub) ================= */
+(function(){
+  if(!/\.github\.io$/.test(location.hostname))return;
+  const add=(tag,at)=>{const e=document.createElement(tag);Object.assign(e,at);document.head.appendChild(e)};
+  add('link',{rel:'manifest',href:'manifest.webmanifest'});
+  add('link',{rel:'apple-touch-icon',href:'icones/apple-touch-icon.png'});
+  add('link',{rel:'icon',type:'image/png',href:'icones/favicon-32.png'});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(instalado)return;
+  const btns=['instalar1','instalar2'].map(i=>document.getElementById(i));
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let ev=null;
+  const mostrar=()=>btns.forEach(b=>b&&b.classList.remove('hide'));
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;mostrar()});
+  addEventListener('appinstalled',()=>btns.forEach(b=>b&&b.classList.add('hide')));
+  mostrar();
+  btns.forEach(b=>b&&b.addEventListener('click',async()=>{
+    if(ev){ev.prompt();await ev.userChoice;ev=null;return}
+    const d=document.getElementById('instDica');
+    const txt=ios?'No iPhone ou iPad: abra este endereço no Safari, toque em Compartilhar (quadrado com a seta) e depois em "Adicionar à Tela de Início".':'Abra o menu do navegador (⋮) e escolha "Instalar aplicativo" ou "Adicionar à tela inicial".';
+    if(d&&document.body.classList.contains('travado')){d.textContent=txt;d.classList.remove('hide')}else alert(txt);
+  }));
+})();
 </script>
 </body>
 </html>
