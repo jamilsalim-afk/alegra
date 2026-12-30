@@ -292,7 +292,8 @@ html{scroll-padding-top:64px}
     <div class="scroll"><table class="stack"><thead><tr><th>Categoria</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rSaiBody"></tbody><tfoot id="rSaiFoot"></tfoot></table></div>
   </div>
   <div class="row" style="margin-top:16px">
-    <button id="rPdf" class="pri">Gerar PDF</button>
+    <button id="rPdf" class="pri">Gerar PDF completo</button>
+    <button id="rPdfRes" title="Só o resumo e os totais, sem a lista de atendimentos">Gerar PDF resumido (sem a lista)</button>
     <button id="rDrive">Gerar planilha no Google Drive</button>
     <button id="rCsv">Copiar como planilha (CSV)</button>
     <button id="rDet">Mostrar lançamentos</button>
@@ -984,7 +985,7 @@ function lcTabela(ls,tot){
   const f=['','Total','','','',tot.bruto];if(temDesc)f.push(tot.desc);f.push(tot.taxa);if(temAnt)f.push(tot.ant);f.push(tot.liq,'',tot.prof,tot.clin,'');
   return'<p class="muted">Valores em R$.</p>'+pdfTab(head,rows,f,num,true);
 }
-function pdfRelatorio(){
+function pdfRelatorio(resumido){
   renderRel();const r=R,pid=ehConf()?usuario.profId:$('rProf').value;
   const filt=[['rTipo','Forma de pagamento'],['rParc','Parcelas'],['rAnt','Antecipação'],['rStatus','Situação'],['rRec','Documento']].filter(([i])=>$(i).value).map(([i,t])=>t+': '+$(i).selectedOptions[0].textContent);
   let h=`<p><b>Período:</b> ${esc(r.titulo)} · <b>Agrupado por:</b> ${esc(rotulo[r.g])}${pid?' · <b>Profissional:</b> '+esc(pid==='_clinica'?nomeClinica()+' (clínica)':profNome(pid)):''}${filt.length?' · '+esc(filt.join(' · ')):''}</p>`;
@@ -996,11 +997,12 @@ function pdfRelatorio(){
   h+=`<h3>Por ${esc(rotulo[r.g].toLowerCase())}</h3>`+pdfTab(r.cols,r.arr.map(a=>[fmtChave(r.g,a.k),String(a.qtd),a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin]),r.arr.length?['Total',String(r.T.qtd),r.T.bruto,r.T.desc,r.T.taxa,r.T.ant,r.T.liq,r.T.prof,r.T.clin]:null,[1,2,3,4,5,6,7,8]);
   if(r.sais.length)h+='<h3>Saídas por categoria</h3>'+pdfTab(['Categoria','Qtd','Valor'],r.carr.map(c=>[c.k,String(c.n),c.mes]),['Total',String(r.sais.length),r.saiMes],[1,2]);
   const ls=[...r.fichas].sort((a,b)=>String(a.data).localeCompare(String(b.data))||(a.criadoEm||0)-(b.criadoEm||0));
-  h+=`<h3>Livro-caixa — recebimentos (${ls.length})</h3>`+lcTabela(ls,r.T);
-  if(r.sais.length){const ss=[...r.sais].sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+  if(resumido)h+=`<p class="muted">Relatório resumido: a lista dos ${ls.length} recebimento(s) não foi incluída.</p>`;
+  else h+=`<h3>Livro-caixa — recebimentos (${ls.length})</h3>`+lcTabela(ls,r.T);
+  if(r.sais.length&&!resumido){const ss=[...r.sais].sort((a,b)=>String(a.data).localeCompare(String(b.data)));
     h+=`<h3>Livro-caixa — saídas (${ss.length})</h3>`+pdfTab(['N.º','Data','Descrição','Fornecedor','Categoria','Pago com','Valor','Nota fiscal','Observações'],ss.map((o,i)=>[String(i+1),dataBR(o.data),o.descricao||'',o.fornecedor||'',o.categoria||'',(o.forma||'')+(o.cartao?' · '+o.cartao:''),num(o.valor),o.nfUrl?'Anexada':'—',o.obs||'']),['','Total','','','','',r2(r.saiMes),'',''],[6],true)}
   const quem=ehConf()?'Relatório de conferência — '+profNome(usuario.profId):pid&&pid!=='_clinica'?'Relatório do profissional — '+profNome(pid):'Relatório financeiro';
-  return{titulo:quem+' — '+r.titulo,corpo:h};
+  return{titulo:quem+(resumido?' (resumo)':'')+' — '+r.titulo,corpo:h};
 }
 function pdfFechamento(f){
   const ls=(f.ids||[]).map(i=>S.lancamentos.find(l=>l.id===i)).filter(Boolean).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
@@ -1031,7 +1033,8 @@ async function gerarPdfUI(doc,msgEl,btn){
   }catch(e){msgEl.textContent='Erro: '+erroTxt(e)}finally{btn.disabled=false}
 }
 $('pdfPrevX').onclick=()=>$('pdfPrev').classList.add('hide');
-$('rPdf').onclick=()=>gerarPdfUI(pdfRelatorio(),$('rMsg'),$('rPdf'));
+$('rPdf').onclick=()=>gerarPdfUI(pdfRelatorio(false),$('rMsg'),$('rPdf'));
+$('rPdfRes').onclick=()=>gerarPdfUI(pdfRelatorio(true),$('rMsg'),$('rPdfRes'));
 $('fxHPdf').onclick=()=>gerarPdfUI(pdfHistorico(),$('fxHMsg'),$('fxHPdf'));
 
 /* ================= cadastros ================= */
