@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financeiro Alegra</title>
+<meta name="claude:search" content="Sistema de controle financeiro da Alegra Saúde Infantil: recebimentos com desconto em reais ou porcentagem, controle de recibo e NF-e, saídas com foto da nota fiscal, nome do paciente e do responsável, profissionais, porcentagens e taxas da maquininha. Fechamento de caixa por profissional com comprovante do acerto. Acesso com usuário e senha. Relatórios mensais e anuais por profissional, paciente, forma de pagamento, taxa e data. Parecido com um livro-caixa ou planilha de repasse.">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#17122a);--ink:light-dark(#3b2a7a,#efeaff);--mute:light-dark(#6b6385,#b3abd0);--line:light-dark(#ece4cf,#33295a);--soft:light-dark(#f7f1e1,#221a3d);--purple:light-dark(#5b3fa6,#8f74e0);--pink:#e57a8c;--teal:#4fb79a;--field:light-dark(#5b3fa6,#2c1f5c);--red:light-dark(#c03a4f,#ff9aaa);--amber:light-dark(#9a6200,#ffc960)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Quicksand,Nunito,sans-serif;line-height:1.1;margin:0}
+pre,.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:#5b3fa6}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:44px}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--purple);background:var(--bg);color:var(--purple);cursor:pointer;font-weight:700}
+button.pri{background:var(--purple);color:#fff}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.del{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.5;cursor:wait}
+a{color:var(--purple);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.muted{color:var(--mute);font-size:14px}
+.hide{display:none!important}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.badge.pend{border-color:var(--amber);color:var(--amber)}
+.badge.sai{border-color:var(--red);color:var(--red)}
+.badge.ok{border-color:var(--teal);color:light-dark(#22735d,#7fe0c3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tfoot tr{border-top:2px solid var(--ink)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=(t.tHead&&t.tHead.rows[0]?.cells[i]?.textContent)||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="travado">
+
+<style>
+header{background:var(--soft);border-bottom:4px solid var(--purple)}
+header .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:14px}
+.logo{font-family:Quicksand,sans-serif;font-weight:700;font-size:clamp(40px,8vw,60px);line-height:.9;letter-spacing:-1px}
+.logo b:nth-child(1),.logo b:nth-child(6){color:var(--pink)}.logo b:nth-child(2),.logo b:nth-child(5){color:var(--teal)}.logo b:nth-child(3),.logo b:nth-child(4){color:var(--purple)}
+.sub{color:var(--teal);font-weight:700;letter-spacing:.12em;font-size:13px;margin-top:12px}
+#status{font-size:13px;display:flex;align-items:center;gap:6px}
+#status i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
+#status.ok i{background:var(--teal)}#status.local i{background:#e0a100}#status.err i{background:var(--red)}
+#demo{background:light-dark(#fff3c4,#3a300a);color:light-dark(#5a4500,#ffe08a);font-size:14px;padding:8px 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;padding:12px 12px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current]{color:var(--purple);border-color:var(--pink)}
+main{padding:20px 0 60px}
+section.view>h2{font-size:28px;margin-bottom:16px}
+</style>
+<header><div class="wrap">
+  <div><h1 class="logo" aria-label="Alegra"><b>a</b><b>l</b><b>e</b><b>g</b><b>r</b><b>a</b></h1><div class="sub">SAÚDE INFANTIL · CONTROLE FINANCEIRO</div></div>
+  <div style="display:grid;gap:6px;justify-items:end">
+    <div id="status"><i></i><span>Carregando dados…</span></div>
+    <div id="quem" class="row hide" style="font-size:14px"><span id="quemNome"></span><button id="sair" class="sm" type="button">Sair</button></div>
+  </div>
+</div></header>
+<style>
+#login{position:fixed;inset:0;z-index:50;background:var(--soft);display:grid;place-items:center;padding:20px;overflow:auto}
+#login form{width:min(100%,380px);display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--purple);border-radius:16px;padding:28px 24px}
+#login .logo{font-size:56px;text-align:center}
+#login .sub{text-align:center}
+body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.travado main,body.travado nav,body.travado #demo{visibility:hidden}
+</style>
+<div id="login">
+  <form id="fLogin" autocomplete="on">
+    <div><h1 class="logo" aria-label="Alegra"><b>a</b><b>l</b><b>e</b><b>g</b><b>r</b><b>a</b></h1><div class="sub">CONTROLE FINANCEIRO</div></div>
+    <label>Usuário<input id="lgUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Senha<input id="lgPass" name="password" type="password" autocomplete="current-password" required></label>
+    <label class="chk"><input type="checkbox" id="lgLembrar">Manter conectado neste aparelho</label>
+    <button class="pri" id="lgBtn">Entrar</button>
+    <div id="lgMsg" class="muted" role="alert" style="min-height:20px"></div>
+    <div id="lgDemo" class="hide" style="display:grid;gap:8px"><span class="muted">Demonstração: entre com qualquer usuário e senha e escolha o perfil para ver como cada um usa o sistema.</span>
+      <label>Perfil (demonstração)<select id="lgPerfil"><option value="admin">Administrador</option><option value="gerencia">Gerência e lançamento</option><option value="conferencia">Conferência (primeiro profissional cadastrado)</option></select></label></div>
+  </form>
+</div>
+<div id="demo" class="hide"><div class="wrap">Versão de demonstração: o que você lançar aqui fica só neste navegador. A versão de uso diário roda na planilha Google da clínica.</div></div>
+<nav><div class="wrap" id="tabs">
+  <a class="naoConf" href="#atendimento">Recebimento</a><a class="naoConf" href="#saida">Saída</a><a href="#movimento">Movimento</a><a href="#fechamento">Fechamento</a><a href="#relatorios">Relatórios</a><a class="naoConf" href="#cadastros">Cadastros</a><a class="naoConf" href="#dados">Dados</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ATENDIMENTO -->
+<style>
+.ficha{display:grid;gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.ficha{grid-template-columns:minmax(0,1fr)}}
+.dsc{display:flex;gap:4px}.dsc select{width:auto;flex:none}
+.calc{background:var(--field);color:#fff;border-radius:12px;padding:20px;display:grid;gap:6px;position:sticky;top:60px}
+.calc .l{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.calc .big{font-family:Quicksand,sans-serif;font-size:clamp(32px,6vw,46px);font-weight:700;line-height:1}
+.calc hr{border:0;border-top:1px solid #fff;opacity:.3;width:100%;margin:6px 0}
+.hint{font-size:13px;color:var(--mute);min-height:18px}
+</style>
+<section class="view" id="v-atendimento">
+  <h2 id="aTitle">Novo recebimento</h2>
+  <form id="fAt" class="ficha" autocomplete="off">
+    <div style="display:grid;gap:14px">
+      <div class="card" style="display:grid;gap:12px">
+        <div class="grid">
+          <label>Data<input type="date" id="aData" required></label>
+          <label>Profissional<select id="aProf"></select></label>
+          <div class="hint" id="aPctInfo" style="grid-column:1/-1"></div>
+        </div>
+        <div class="grid">
+          <label>Nome do paciente<input id="aCli" list="dlCli" placeholder="Nome do paciente"></label>
+          <label>Nome do responsável<input id="aResp" placeholder="Mãe, pai ou responsável"></label>
+        </div>
+      </div>
+      <div class="card" style="display:grid;gap:12px">
+        <div class="grid">
+          <label>Valor (R$)<input id="aValor" inputmode="decimal" placeholder="0,00"></label>
+          <label>Desconto<span class="dsc"><input id="aDescVal" inputmode="decimal" placeholder="0"><select id="aDescTipo" aria-label="Tipo de desconto"><option value="rs">R$</option><option value="pct">%</option></select></span></label>
+        </div>
+      </div>
+      <div class="card" style="display:grid;gap:12px">
+        <div class="grid">
+          <label>Forma de pagamento<select id="aForma"></select></label>
+          <label id="aParcL" class="hide">Parcelas<select id="aParc"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option></select></label>
+          <label id="aAntL" class="chk hide" style="grid-column:1/-1"><input type="checkbox" id="aAntec">Pagamento antecipado (antecipação da maquininha)</label>
+          <div class="hint" id="aTaxaAviso" style="grid-column:1/-1"></div>
+          <label>Situação<select id="aStatus"><option value="pago">Pago</option><option value="pendente">Pendente (a receber)</option></select></label>
+        </div>
+        <div class="grid" style="align-items:end">
+          <label>Documento emitido<select id="aDoc"><option value="nenhum">Nenhum</option><option value="recibo">Recibo</option><option value="nfe">Nota fiscal (NF-e)</option></select></label>
+          <label id="aRecDataL" class="hide">Data de emissão<input type="date" id="aRecData"></label>
+        </div>
+        <label>Observações<textarea id="aObs" rows="3" placeholder="Qualquer observação sobre este recebimento"></textarea></label>
+        <div class="row"><button class="pri" type="submit" id="aSave">Salvar recebimento</button><button type="button" id="aCancel" class="hide">Cancelar edição</button><span id="aMsg" class="muted" role="status"></span></div>
+      </div>
+    </div>
+    <div class="calc" aria-live="polite">
+      <div>Valor líquido da clínica</div>
+      <div class="big" id="cClin">R$ 0,00</div>
+      <hr>
+      <div class="l"><span>Valor bruto</span><b id="cBruto">R$ 0,00</b></div>
+      <div class="l"><span>Descontos</span><b id="cDesc">R$ 0,00</b></div>
+      <div class="l"><span>Total cobrado</span><b id="cBase">R$ 0,00</b></div>
+      <div class="l"><span id="cTaxaL">Taxa da máquina</span><b id="cTaxa">R$ 0,00</b></div>
+      <div class="l" id="cAntRow"><span id="cAntL">Antecipação</span><b id="cAnt">R$ 0,00</b></div>
+      <div class="l"><span>Líquido (após taxas)</span><b id="cLiq">R$ 0,00</b></div>
+      <div class="l"><span>Valor do profissional</span><b id="cProf">R$ 0,00</b></div>
+      <div class="l"><span>Parte da clínica</span><b id="cClin2">R$ 0,00</b></div>
+      <hr>
+      <div style="font-size:13px;opacity:.85">Saem a taxa da máquina e, no crédito antecipado, a antecipação (juros compostos por parcela, como na Sipag); a clínica recebe a porcentagem sobre o líquido que sobra.</div>
+    </div>
+  </form>
+</section>
+
+<!-- SAÍDA -->
+<section class="view hide" id="v-saida">
+  <h2 id="sTitle">Nova saída</h2>
+  <form id="fSai" autocomplete="off" class="card" style="display:grid;gap:12px;max-width:820px">
+    <div class="grid">
+      <label>Data<input type="date" id="sData" required></label>
+      <label>Valor (R$)<input id="sValor" inputmode="decimal" placeholder="0,00" required></label>
+    </div>
+    <label>Descrição<input id="sDesc" required placeholder="Ex.: Aluguel de dezembro"></label>
+    <div class="grid">
+      <label>Categoria<input id="sCat" list="dlCat" placeholder="Ex.: Material odontológico"></label>
+      <label>Fornecedor / favorecido<input id="sForn"></label>
+    </div>
+    <div class="grid">
+      <label>Pago com<select id="sForma"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></label>
+      <label id="sCartaoL" class="hide">Qual cartão<input id="sCartao" list="dlCartao" placeholder="Ex.: Nubank final 1234"></label>
+      <label>Situação<select id="sStatus"><option value="pago">Pago</option><option value="pendente">A pagar</option></select></label>
+    </div>
+    <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0">
+      <legend class="muted">Este lançamento é</legend>
+      <label class="chk"><input type="radio" name="comp" id="sCompMes" value="mes" checked style="width:22px">Despesa do mês (entra no caixa da clínica)</label>
+      <label class="chk"><input type="radio" name="comp" id="sCompInfo" value="info" style="width:22px">Apenas informativo (para conhecimento e para o contador)</label>
+    </fieldset>
+    <label>Foto ou PDF da nota fiscal<input type="file" id="sNf" accept="image/*,application/pdf"></label>
+    <div id="sNfBox" class="row hide"><img id="sNfPrev" alt="Prévia da nota fiscal" style="max-height:120px;border-radius:8px;border:1px solid var(--line)"><span id="sNfTxt" class="muted"></span><button type="button" class="sm del" id="sNfRm">Remover nota</button></div>
+    <label>Observações<textarea id="sObs" rows="3"></textarea></label>
+    <div class="row"><button class="pri" type="submit" id="sSave">Salvar saída</button><button type="button" id="sCancel" class="hide">Cancelar edição</button><span id="sMsg" class="muted" role="status"></span></div>
+  </form>
+</section>
+
+<!-- MOVIMENTO -->
+<section class="view hide" id="v-movimento">
+  <h2>Movimento</h2>
+  <div class="grid" style="margin-bottom:12px">
+    <label>Mês<input type="month" id="mMes"></label>
+    <label class="naoConf">Mostrar<select id="mTipo"><option value="">Tudo</option><option value="at">Recebimentos</option><option value="sai">Saídas</option></select></label>
+    <label>Profissional<select id="mProf"></select></label>
+    <label>Documento<select id="mRec"><option value="">Todos</option><option value="nenhum">Sem documento</option><option value="emitido">Com documento</option><option value="recibo">Recibo</option><option value="nfe">NF-e</option></select></label>
+    <label>Buscar<input id="mBusca" placeholder="Paciente, responsável, observação…"></label>
+  </div>
+  <div id="mResumo" class="muted" style="margin-bottom:8px"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Tipo</th><th>Paciente / descrição</th><th>Profissional</th><th>Categoria / observação</th><th>Forma</th><th class="n">Valor</th><th class="n">Clínica</th><th>Documento / nota</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="mBody"></tbody></table></div>
+</section>
+
+<!-- FECHAMENTO -->
+<style>
+.sit .atras{border-color:var(--red);color:var(--red)}
+#fxPrev .kpis{margin:12px 0}
+.comp{border:2px solid var(--purple);border-radius:12px;padding:18px;background:var(--bg)}
+.comp h3{font-size:22px}
+.comp .ass{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:40px}
+.comp .ass div{border-top:1px solid var(--ink);padding-top:6px;text-align:center;font-size:14px}
+@media print{body *{visibility:hidden!important}#fxComp,#fxComp *{visibility:visible!important}#fxComp{position:absolute;left:0;top:0;width:100%;border:0}#fxComp .noprint{display:none!important}}
+</style>
+<section class="view hide" id="v-fechamento">
+  <h2>Fechamento de caixa</h2>
+  <div class="card naoConf" style="margin-bottom:16px">
+    <h3 style="font-size:20px;margin-bottom:8px">Situação dos caixas</h3>
+    <div class="scroll"><table class="stack sit"><thead><tr><th>Profissional</th><th>Periodicidade</th><th>Último fechamento</th><th>Próximo previsto</th><th class="n">Em aberto p/ clínica</th><th></th></tr></thead><tbody id="fxSit"></tbody></table></div>
+  </div>
+  <div class="card naoConf" style="display:grid;gap:12px;margin-bottom:16px" id="fxNovo">
+    <h3 style="font-size:20px">Fechar caixa</h3>
+    <div class="grid">
+      <label>Profissional<select id="fxProf"></select></label>
+      <label>Fechar até<input type="date" id="fxFim"></label>
+    </div>
+    <div id="fxUlt" class="muted"></div>
+    <div id="fxPrev"></div>
+    <label>Observações do fechamento<textarea id="fxObs" rows="2" placeholder="Opcional"></textarea></label>
+    <div class="row"><button class="pri" id="fxFechar" type="button">Fechar caixa</button><span id="fxMsg" class="muted" role="status"></span></div>
+  </div>
+  <div id="fxComp" class="comp hide" style="margin-bottom:16px"></div>
+  <div class="card">
+    <h3 style="font-size:20px;margin-bottom:8px">Histórico de fechamentos</h3>
+    <div class="grid" style="margin-bottom:8px"><label>Profissional<select id="fxHProf"></select></label><label>Ano<input type="number" id="fxHAno" min="2000" max="2100"></label><label>Acerto<select id="fxHAc"><option value="">Todos</option><option value="pend">Acerto pendente</option><option value="pago">Acerto pago</option></select></label></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Nº</th><th>Profissional</th><th>Período</th><th>Fechado em</th><th class="n">Recebimentos</th><th class="n">Bruto</th><th class="n">Taxas</th><th class="n">Profissional</th><th class="n">Clínica</th><th>Acerto</th><th></th></tr></thead><tbody id="fxHist"></tbody><tfoot id="fxHFoot"></tfoot></table></div>
+    <div class="row" style="margin-top:12px"><button id="fxHPdf" class="pri">PDF do histórico</button><button id="fxHDrive">Gerar planilha do histórico no Drive</button><span id="fxHMsg" class="muted" role="status"></span></div>
+  </div>
+</section>
+
+<!-- RELATÓRIOS -->
+<style>
+.kpis{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin:16px 0}
+html{scroll-padding-top:64px}
+@media(max-width:600px){.kpis b{font-size:19px}}
+.kpis div{background:var(--bg);padding:14px}
+.kpis div.hl{background:var(--field);color:#fff}
+.kpis b{display:block;font-family:Quicksand,sans-serif;font-size:23px;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px;margin:12px 0 20px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}
+.bar .t span{display:block;height:100%}
+.bar .p{background:var(--pink)}.bar .c{background:var(--teal)}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+</style>
+<section class="view hide" id="v-relatorios">
+  <h2>Relatórios</h2>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="grid">
+      <label>Período<select id="rPer"><option value="mes">Mensal</option><option value="ano">Anual</option><option value="int">Intervalo de datas</option><option value="tudo">Todo o histórico</option></select></label>
+      <label id="rMesL">Mês<input type="month" id="rMes"></label>
+      <label id="rAnoL" class="hide">Ano<input type="number" id="rAno" min="2000" max="2100"></label>
+      <label id="rDeL" class="hide">De<input type="date" id="rDe"></label>
+      <label id="rAteL" class="hide">Até<input type="date" id="rAte"></label>
+      <label>Agrupar por<select id="rGrp"><option value="prof">Profissional</option><option value="forma">Forma de pagamento</option><option value="dia">Dia</option><option value="mes">Mês</option><option value="cli">Paciente</option><option value="taxa">Taxa da máquina (%)</option><option value="parc">Parcelas do crédito</option></select></label>
+    </div>
+    <div class="grid">
+      <label>Profissional<select id="rProf"></select></label>
+      <label>Forma de pagamento<select id="rTipo"><option value="">Todas</option><option value="dinheiro">Só dinheiro</option><option value="pix">Só Pix</option><option value="transferencia">Só transferência</option><option value="cartoes">Só cartões (débito e crédito)</option><option value="debito">Só cartão de débito</option><option value="credito">Só cartão de crédito</option></select></label>
+      <label class="hide">Forma<select id="rForma"></select></label>
+      <label>Antecipação<select id="rAnt"><option value="">Todos</option><option value="sim">Só antecipados</option><option value="nao">Só não antecipados</option></select></label>
+      <label>Parcelas<select id="rParc"><option value="">Todas</option><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option></select></label>
+      <label>Situação<select id="rStatus"><option value="">Todas</option><option value="pago">Pago</option><option value="pendente">Pendente</option></select></label>
+      <label>Documento<select id="rRec"><option value="">Todos</option><option value="nenhum">Sem documento</option><option value="emitido">Com documento</option><option value="recibo">Recibo</option><option value="nfe">NF-e</option></select></label>
+    </div>
+  </div>
+  <div class="kpis" id="rKpis"></div>
+  <h3 id="rGrpTitle" style="font-size:20px">Por profissional</h3>
+  <div class="leg"><span><i style="background:var(--pink)"></i>Profissional</span><span><i style="background:var(--teal)"></i>Clínica</span></div>
+  <div class="bars" id="rBars"></div>
+  <div class="scroll"><table class="stack"><thead><tr id="rHead"></tr></thead><tbody id="rBody"></tbody><tfoot id="rFoot"></tfoot></table></div>
+  <div id="rSaiBox">
+    <h3 style="font-size:20px;margin:24px 0 8px">Saídas por categoria</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Categoria</th><th class="n">Qtd</th><th class="n">Despesas do mês</th><th class="n">Informativas</th></tr></thead><tbody id="rSaiBody"></tbody><tfoot id="rSaiFoot"></tfoot></table></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <button id="rPdf" class="pri">Gerar PDF</button>
+    <button id="rDrive">Gerar planilha no Google Drive</button>
+    <button id="rCsv">Copiar como planilha (CSV)</button>
+    <button id="rDet">Mostrar lançamentos</button>
+    <span id="rMsg" class="muted" role="status"></span>
+  </div>
+  <textarea id="rCsvBox" class="hide" rows="6" style="margin-top:10px" readonly></textarea>
+  <div id="rDetBox" class="hide scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Data</th><th>Tipo</th><th>Paciente / descrição</th><th>Profissional</th><th>Categoria / observação</th><th>Forma</th><th class="n">Valor</th><th class="n">Taxas (máquina + antecipação)</th><th class="n">Profissional</th><th class="n">Clínica</th><th>Documento</th></tr></thead><tbody id="rDetBody"></tbody></table></div>
+</section>
+
+<!-- CADASTROS -->
+<style>
+.cads{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.cads h3{font-size:20px;margin-bottom:4px}
+.cads form{display:grid;gap:8px;margin:10px 0}
+</style>
+<section class="view hide" id="v-cadastros">
+  <h2>Cadastros</h2>
+  <div class="cads">
+    <div class="card" style="grid-column:1/-1">
+      <h3>Dados da clínica</h3><p class="muted" style="margin:0 0 8px">Aparecem no cabeçalho de todos os PDFs. <span class="soAdmMsg hide">Somente o administrador altera.</span></p>
+      <form id="fCfg" style="display:grid;gap:8px">
+        <div class="grid"><label>Nome da clínica<input id="cfNome" placeholder="Ex.: Alegra Saúde Infantil"></label><label>Razão social<input id="cfRazao"></label><label>CNPJ<input id="cfCnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></label><label>Inscrição municipal<input id="cfIm"></label></div>
+        <div class="grid"><label>Endereço<input id="cfEnd" placeholder="Rua, número"></label><label>Bairro<input id="cfBairro"></label><label>Cidade<input id="cfCidade"></label><label>UF<input id="cfUf" maxlength="2"></label><label>CEP<input id="cfCep" inputmode="numeric"></label></div>
+        <div class="grid"><label>Telefone<input id="cfTel" inputmode="tel"></label><label>E-mail<input id="cfEmail" type="email"></label><label>Site / Instagram<input id="cfSite"></label><label>Responsável técnico<input id="cfResp"></label><label>Registro do responsável<input id="cfReg" placeholder="Ex.: CRO-RO 1234"></label></div>
+        <div class="row soAdm"><button class="pri">Salvar dados da clínica</button><span id="cfMsg" class="muted"></span></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Pacientes atendidos</h3><p class="muted" style="margin:0 0 8px">Montado a partir dos recebimentos lançados; não precisa cadastrar.</p>
+      <div class="grid" style="margin-bottom:8px"><label>Buscar paciente<input id="cBusca" placeholder="Nome do paciente ou do responsável"></label><label>Atendidos no mês<input type="month" id="cMes"></label></div>
+      <div id="cResumo" class="muted" style="margin-bottom:6px"></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Paciente</th><th>Responsável</th><th class="n" id="cAtTh">Recebimentos</th><th></th></tr></thead><tbody id="tCli"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Profissionais</h3><p class="muted" style="margin:0">A porcentagem é o que o profissional repassa à clínica.</p><p class="muted soAdmMsg hide" style="margin:6px 0 0">Somente o administrador cadastra profissionais e taxas.</p>
+      <form id="fProf" class="soAdm"><div class="grid"><label>Nome<input id="pNome" required></label><label>Especialidade<input id="pEsp"></label></div>
+      <div class="grid"><label>Profissão<select id="pProf"><option>Cirurgião(ã)-dentista</option><option>Médico(a)</option><option>Enfermeiro(a)</option><option>Técnico(a) de enfermagem</option><option>Psicólogo(a)</option><option>Fonoaudiólogo(a)</option><option>Fisioterapeuta</option><option>Terapeuta ocupacional</option><option>Nutricionista</option><option>Farmacêutico(a)</option><option>Biomédico(a)</option><option>Assistente social</option><option>Profissional de educação física</option><option>Doula</option><option>Consultor(a) de amamentação</option><option>Acompanhante terapêutico(a) / ABA</option><option>Outra profissão</option></select></label>
+        <label id="pProfOutroL" class="hide">Qual profissão<input id="pProfOutro" placeholder="Ex.: Musicoterapeuta"></label><label>CPF<input id="pCpf" inputmode="numeric" placeholder="000.000.000-00"></label></div>
+      <div class="grid"><label>Conselho de classe<select id="pCons"><option value="CRO">CRO — Odontologia</option><option value="CRM">CRM — Medicina</option><option value="COREN">COREN — Enfermagem</option><option value="CRP">CRP — Psicologia</option><option value="CRFa">CRFa — Fonoaudiologia</option><option value="CREFITO">CREFITO — Fisioterapia e Terapia Ocupacional</option><option value="CRN">CRN — Nutrição</option><option value="CRF">CRF — Farmácia</option><option value="CRBM">CRBM — Biomedicina</option><option value="CRESS">CRESS — Serviço Social</option><option value="CREF">CREF — Educação Física</option><option value="outro">Outro conselho</option><option value="">Sem conselho</option></select></label>
+        <label id="pConsOutroL" class="hide">Nome do conselho<input id="pConsOutro" placeholder="Ex.: CRTO"></label>
+        <label>Nº do registro<input id="pRegNum" placeholder="Ex.: 1234"></label>
+        <label>UF do registro<select id="pRegUf"><option value=""></option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></label></div>
+      <div class="grid"><label>Contato<input id="pCont" inputmode="tel"></label><label>% para a clínica<input id="pPct" inputmode="decimal" placeholder="Ex.: 30" required></label></div>
+      <label>% válida a partir de<input type="date" id="pDesde"></label>
+      <div class="muted" style="font-size:13px">Ao mudar a porcentagem ou o direito à antecipação, informe desde quando vale. Atendimentos com data anterior continuam com a porcentagem antiga. Para corrigir um valor, repita a mesma data.</div>
+      <label>Direito à antecipação<select id="pAnt"><option value="nao">Não: a clínica recebe sobre o valor sem antecipação</option><option value="sim">Sim: a antecipação é descontada antes da porcentagem</option></select></label>
+      <label>Direito à antecipação válido a partir de<input type="date" id="pAntDesde"></label>
+      <label>Fechamento do caixa<select id="pPer"><option value="">Não definido</option><option value="semanal">Semanal</option><option value="quinzenal">Quinzenal (15 dias)</option><option value="mensal">Mensal</option></select></label>
+      <div class="row"><button class="pri">Salvar profissional</button><button type="button" class="hide" data-cancel>Cancelar</button></div></form>
+      <div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Especialidade</th><th>Contato</th><th class="n">% clínica</th><th></th></tr></thead><tbody id="tProf"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Taxas das máquinas (cartão, Pix e transferência)</h3><p class="muted" style="margin:0">Cada profissional tem a própria máquina. Escolha a máquina e cadastre a taxa do débito e do crédito de 1x a 12x. Recebimentos sem profissional usam a máquina da clínica.</p>
+      <label style="margin-top:10px">Máquina<select id="tMaq"></select></label>
+      <form id="fTaxa" class="soAdm"><div class="grid"><label>Forma de pagamento<select id="tNome"><option>Cartão de crédito</option><option>Cartão de débito</option><option>Pix</option><option>Transferência</option></select></label><label id="tParcL" class="hide">Parcelas<select id="tParc"><option value="">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option></select></label><label>Válida a partir de<input type="date" id="tDesde"></label><label>Taxa da máquina (%)<input id="tTx" inputmode="decimal" placeholder="Ex.: 3,49" required></label></div>
+      <div class="row"><button class="pri">Salvar forma</button><button type="button" class="hide" data-cancel>Cancelar</button></div></form>
+      <div class="soAdm" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;display:grid;gap:8px;background:var(--soft)">
+        <b>Antecipação desta máquina</b>
+        <div class="grid"><label>Taxa de antecipação (% ao mês)<input id="tAntPct" inputmode="decimal" placeholder="Ex.: 2,09"></label><label>Válida a partir de<input type="date" id="tAntDesde"></label></div>
+        <div class="muted" id="tAntHist" style="font-size:13px"></div>
+        <div class="muted" id="tAntDir" style="font-size:13px"></div>
+        <div class="row"><button type="button" class="pri" id="tAntSave">Salvar antecipação</button><span id="tAntMsg" class="muted"></span></div>
+        <div class="muted" style="font-size:13px">Só entra no cálculo quando o profissional tem direito e o lançamento é marcado como antecipado. Cálculo igual ao da Sipag: juros compostos por parcela, com taxa ao dia = taxa ao mês ÷ 30, contando os dias até o vencimento de cada parcela (30, 60, 90… dias, recebendo no dia seguinte à venda).</div>
+      </div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Forma</th><th>Parcelas</th><th class="n">Taxa</th><th class="n">Custo total*</th><th></th></tr></thead><tbody id="tTaxa"></tbody></table></div>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">*Custo total = taxa da máquina + antecipação, em % do valor da venda. Compare com a simulação do App Sipag.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DADOS -->
+<section class="view hide" id="v-dados">
+  <h2>Dados e backup</h2>
+  <div class="cads">
+    <div class="card" style="display:grid;gap:10px;align-content:start">
+      <h3>Onde ficam os dados</h3>
+      <p id="dOnde" class="muted" style="margin:0"></p>
+      <div class="row"><button id="dReload">Atualizar dados agora</button><button id="dBackup" class="pri">Salvar backup no Drive</button></div>
+      <div id="dMsg" class="muted" role="status"></div>
+    </div>
+    <div class="card soAdm" style="display:grid;gap:10px;align-content:start">
+      <h3>Exportar</h3>
+      <p class="muted" style="margin:0">Copia todos os dados (formato JSON), para guardar uma cópia extra. O histórico de versões da planilha também fica no Google Drive.</p>
+      <div class="row"><button id="dCopy">Copiar todos os dados</button></div>
+      <textarea id="dCopyBox" class="hide" rows="5" readonly></textarea>
+      <div id="dMsg2" class="muted" role="status"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<datalist id="dlForma"></datalist><datalist id="dlCli"></datalist><datalist id="dlCat"></datalist><datalist id="dlCartao"></datalist>
+<style>
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);max-width:min(92vw,440px);padding:20px}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+</style>
+<style>
+#pdfPrev{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.55);overflow:auto;padding:20px}
+#pdfPrev .pg{background:#fff;color:#222;max-width:900px;margin:0 auto;padding:28px;border-radius:6px;font:10pt Arial,sans-serif}
+#pdfPrev .pg h1{font-size:16pt;color:#5b3fa6;margin:0}#pdfPrev .pg h2{font-size:13pt;margin:10px 0 4px}#pdfPrev .pg h3{font-size:11pt;color:#5b3fa6;margin:14px 0 4px}
+#pdfPrev .pg table{width:100%;border-collapse:collapse;margin:4px 0 10px}#pdfPrev .pg th,#pdfPrev .pg td{border:1px solid #bbb;padding:2px 3px;font-size:7.5pt;text-align:left}
+#pdfPrev .pg th{background:#eee}#pdfPrev .pg td.n,#pdfPrev .pg th.n{text-align:right;white-space:nowrap}#pdfPrev .pg tfoot td{font-weight:bold;background:#f6f2ff}
+#pdfPrev .pg .cab{border-bottom:3px solid #5b3fa6;padding-bottom:8px;margin-bottom:12px;font-size:8.5pt}#pdfPrev .pg .ass td{border:0;border-top:1px solid #222;text-align:center}
+#pdfPrev .pg .rod{border-top:1px solid #999;margin-top:16px;padding-top:6px;font-size:7.5pt;color:#555}
+</style>
+<div id="pdfPrev" class="hide" role="dialog" aria-label="Prévia do PDF"><div class="row" style="justify-content:center;margin-bottom:10px"><button type="button" class="pri" id="pdfPrevX">Fechar prévia</button></div><div class="pg" id="pdfPrevPg"></div></div>
+<dialog id="dlg"><p id="dlgTxt" style="margin-top:0;white-space:pre-line"></p><div class="row" style="justify-content:flex-end"><button id="dlgNo">Cancelar</button><button id="dlgYes" class="pri">Confirmar</button></div></dialog>
+
+<script>
+{
+/* ================= utilidades ================= */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=s=>{if(typeof s==='number')return s;s=String(s||'').trim().replace(/[R$\s%]/g,'');if(!s)return 0;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:0};
+const numTxt=v=>v?String(v).replace('.',','):'';
+const r2=v=>Math.round((+v||0)*100)/100;
+const pctTxt=v=>(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+const pad=n=>String(n).padStart(2,'0');
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dataBR=s=>s?String(s).split('-').reverse().join('/'):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const norm=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const httpsUrl=u=>/^https:\/\//.test(u||'')?u:'';
+
+const COLS=['profissionais','taxas','lancamentos','saidas','fechamentos','config'];
+const CATEGORIAS=['Aluguel','Condomínio','Energia','Água','Internet e telefone','Material odontológico','Material de escritório','Laboratório','Salários e encargos','Pró-labore','Impostos','Contador','Marketing','Manutenção','Limpeza','Equipamentos','Outros'];
+const FORMAS_PADRAO=['Dinheiro','Pix','Transferência','Cartão de débito','Cartão de crédito'].map((n,i)=>({id:'padrao'+i,nome:n,pct:0,padrao:true}));
+const S={};COLS.forEach(c=>S[c]=[]);
+/* CONFIGURAÇÃO — página hospedada fora do Google (ex.: GitHub Pages):
+   cole entre as aspas o link do app da Web do Apps Script (termina em /exec).
+   Aberta pelo próprio link do Google, deixe vazio. Esse link não é senha:
+   sem usuário e senha, ele não entrega nenhum dado. */
+const API_URL='https://script.google.com/macros/s/AKfycbwI7L-8CXy3uBBPIJpjhto_o0OurZXL-6WZaFJkZ0D5l1ibmNXgCxvUIO66uos6uzg/exec';
+const NO_GOOGLE=typeof google!=='undefined'&&google.script&&google.script.run;
+const ONLINE=!!(NO_GOOGLE||API_URL);
+let token='',usuario=null;
+const ehConf=()=>!!(usuario&&usuario.perfil==='conferencia');
+const PERFIL_NOME={admin:'Administrador',gerencia:'Gerência e lançamento',conferencia:'Conferência'};
+const TK='alegraSessao';
+function lerToken(){try{return sessionStorage.getItem(TK)||localStorage.getItem(TK)||''}catch(e){return''}}
+function gravarToken(t,lembrar){try{sessionStorage.removeItem(TK);localStorage.removeItem(TK);if(t)(lembrar?localStorage:sessionStorage).setItem(TK,t)}catch(e){}}
+async function servidor(acao,args){
+  if(NO_GOOGLE)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej).chamar(acao,token,args));
+  let r;try{r=await fetch(API_URL,{method:'POST',body:JSON.stringify({acao,token,args})})}catch(e){throw new Error('Sem conexão com o servidor. Verifique a internet.')}
+  if(!r.ok)throw new Error('O servidor respondeu com erro '+r.status+'.');
+  let j;try{j=await r.json()}catch(e){throw new Error('Resposta inválida do servidor. Confira o link em API_URL e se a implantação está como "Qualquer pessoa".')}
+  if(!j.ok)throw new Error(j.erro||'Erro no servidor.');return j.dados;
+}
+async function gs(acao,...args){
+  try{return await servidor(acao,args)}
+  catch(e){if(/SESSAO_EXPIRADA/.test(erroTxt(e))){sair('Sua sessão expirou. Entre de novo.');throw new Error('Sessão expirada.')}throw e}
+}
+const LS='alegraFinanceiro.v2';
+let planilhaUrl='',ultimaCarga=0,pendentes=0;
+
+/* ================= armazenamento ================= */
+function setStatus(cls,txt){const s=$('status');s.className=cls;s.querySelector('span').textContent=txt}
+const erroTxt=e=>(e&&(e.message||e.code))||String(e);
+function cacheLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function carregar(){
+  if(ONLINE){
+    setStatus('','Carregando dados…');
+    try{const d=await gs('carregarTudo');COLS.forEach(c=>S[c]=Array.isArray(d[c])?d[c]:[]);planilhaUrl=d._planilha||'';
+      if(usuario&&d._perfil){usuario.perfil=d._perfil;usuario.profId=d._profId||'';usuario.admin=d._perfil==='admin';document.body.classList.toggle('conf',ehConf())}
+      ultimaCarga=Date.now();setStatus('ok','Dados salvos na planilha da clínica');}
+    catch(e){setStatus('err','Erro ao carregar: '+erroTxt(e))}
+  }else{
+    try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d)COLS.forEach(c=>{if(Array.isArray(d[c]))S[c]=d[c]})}catch(e){}
+    $('demo').classList.remove('hide');setStatus('local','Demonstração: dados só neste navegador');
+    if(ehConf()){const p=[...S.profissionais].sort((a,b)=>a.nome.localeCompare(b.nome))[0];usuario.profId=p?p.id:'_nenhum';const pid=usuario.profId;
+      ['taxas','lancamentos','fechamentos'].forEach(c=>S[c]=S[c].filter(x=>x.profId===pid));S.profissionais=S.profissionais.filter(x=>x.id===pid);S.saidas=[];
+      $('quemNome').textContent=usuario.nome+' · Conferência'+(p?' ('+p.nome+')':'')}
+  }
+  renderTudo();
+}
+async function salvar(col,obj){
+  obj.atualizadoEm=Date.now();
+  const i=S[col].findIndex(x=>x.id===obj.id);if(i>=0)S[col][i]=obj;else S[col].push(obj);
+  renderTudo();
+  if(!ONLINE){cacheLocal();return true}
+  pendentes++;setStatus('','Salvando…');
+  try{const r=await gs('salvar',col,obj);if(r&&r.id){const k=S[col].findIndex(x=>x.id===r.id);if(k>=0)S[col][k]=r;renderTudo()}return true}
+  catch(e){setStatus('err','Não salvou: '+erroTxt(e));await confirmar('Não foi possível salvar na planilha ('+erroTxt(e)+'). Verifique a internet e tente de novo.',true);return false}
+  finally{if(--pendentes===0&&!$('status').classList.contains('err'))setStatus('ok','Tudo salvo na planilha')}
+}
+async function remover(col,id){
+  S[col]=S[col].filter(x=>x.id!==id);renderTudo();
+  if(!ONLINE){cacheLocal();return}
+  pendentes++;setStatus('','Excluindo…');
+  try{await gs('excluir',col,id)}catch(e){setStatus('err','Não excluiu: '+erroTxt(e))}
+  finally{if(--pendentes===0&&!$('status').classList.contains('err'))setStatus('ok','Tudo salvo na planilha')}
+}
+// outras pessoas também lançam: recarrega ao voltar para a página
+document.addEventListener('visibilitychange',()=>{if(ONLINE&&usuario&&!document.hidden&&!pendentes&&Date.now()-ultimaCarga>30000)carregar()});
+
+/* ================= regras de cálculo ================= */
+const formas=()=>FORMAS_PADRAO;
+const ehCredito=f=>/credito/.test(norm(f));
+const ehCartao=f=>/cartao|credito|debito/.test(norm(f));
+// cada profissional tem a própria máquina; profId vazio = máquina da clínica
+const taxasDa=(profId,nome)=>S.taxas.filter(t=>(t.profId||'')===(profId||'')&&norm(t.nome)===norm(nome));
+/* Vigência: cada porcentagem ou taxa tem "válida a partir de" (desde).
+   Vale a de data mais recente que não seja posterior à data do atendimento;
+   atendimento anterior a todas usa a mais antiga. Sem data = desde o início. */
+function vigente(lista,data){
+  const d=data||hoje(),ord=[...lista].sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
+  let r=null;for(const x of ord)if(String(x.desde||'')<=d)r=x;return r||ord[0]||null;
+}
+const desdeTxt=d=>d?dataBR(d):'o início';
+function taxaInfo(nome,parc,profId,data){
+  const p=+parc||1,lista=taxasDa(profId,nome);
+  if(p>1){const e=vigente(lista.filter(t=>+t.parcelas===p),data);if(e)return{pct:+e.pct||0,ok:true,desde:e.desde}}
+  const b=vigente(lista.filter(t=>!(+t.parcelas>1)),data);
+  return b?{pct:+b.pct||0,ok:true,base:p>1,desde:b.desde}:{pct:0,ok:false};
+}
+const taxaDe=(nome,parc,profId,data)=>taxaInfo(nome,parc,profId,data).pct;
+/* Antecipação no padrão Sipag (guia operacional de antecipação):
+   1) tira a taxa da máquina (MDR); 2) taxa ao dia = taxa ao mês ÷ 30;
+   3) cada parcela é descapitalizada: parcela ÷ (1 + taxa ao dia)^dias até o vencimento.
+   Parcela k vence 30·k dias após a venda; a antecipação automática paga em D+1. */
+const ANTECIPA_DIA=1;
+const antecipLista=profId=>S.taxas.filter(t=>(t.profId||'')===(profId||'')&&norm(t.nome)==='antecipacao');
+const antecipCfg=(profId,data)=>vigente(antecipLista(profId),data);
+// direito à antecipação é definido pelo administrador no cadastro do profissional;
+// recebimento sem profissional (máquina da clínica) sempre pode ser antecipado
+const antecipaHist=p=>p?(Array.isArray(p.antecipaHist)&&p.antecipaHist.length?p.antecipaHist:[{desde:'',valor:p.antecipa==='sim'?'sim':'nao'}]):[];
+function direitoInfo(profId,data){if(!profId)return{sim:true,desde:''};const v=vigente(antecipaHist(prof(profId)),data);return{sim:!!v&&v.valor==='sim',desde:v?v.desde||'':''}}
+const temDireito=(profId,data)=>direitoInfo(profId,data).sim;
+const taxaAntecip=(profId,data)=>{const c=antecipCfg(profId,data);return c?+c.pct||0:0};
+function antecipDe(forma,parc,profId,antecipado,data){
+  if(!antecipado||!ehCredito(forma)||!temDireito(profId,data))return 0;return taxaAntecip(profId,data);
+}
+// fração do valor líquido que sobra depois da antecipação (média das parcelas descapitalizadas)
+function fatorAntecip(antPct,parc){
+  const n=Math.max(1,+parc||1),d=(+antPct||0)/100/30;if(!d)return 1;let s=0;
+  for(let k=1;k<=n;k++)s+=1/Math.pow(1+d,30*k-ANTECIPA_DIA);return s/n;
+}
+const maqNome=id=>id?'Máquina de '+profNome(id):'Máquina da clínica';
+const tipoPag=f=>{const n=norm(f);return /dinheiro/.test(n)?'Dinheiro':/pix/.test(n)?'Pix':/transfer/.test(n)?'Transferência':/credito/.test(n)?'Cartão de crédito':/debito/.test(n)?'Cartão de débito':/cartao/.test(n)?'Cartão':'Outros'};
+const DOC={nenhum:'Nenhum',recibo:'Recibo',nfe:'NF-e'};
+const docDe=l=>DOC[l.documento]?l.documento:'nenhum';
+const docTxt=l=>docDe(l)==='nenhum'?'Nenhum':DOC[docDe(l)]+(l.reciboData?' '+dataBR(l.reciboData):'');
+const docOk=(sel,l)=>!sel||(sel==='emitido'?docDe(l)!=='nenhum':docDe(l)===sel);
+const formaTxt=o=>(o.forma||'')+(+o.parcelas>1?' '+o.parcelas+'x':'')+(o.antecipado&&+o.antecipPct>0?' · antecipado':'');
+const prof=id=>S.profissionais.find(p=>p.id===id);
+const clinica=()=>S.config.find(x=>x.id==='clinica')||{};
+const nomeClinica=()=>clinica().nome||'Clínica';
+const profNome=id=>id?(prof(id)?.nome||'(excluído)'):nomeClinica()+' (clínica)';
+const pctHist=p=>p?(Array.isArray(p.pctHist)&&p.pctHist.length?p.pctHist:[{desde:'',pct:+p.pct||0}]):[];
+function pctInfo(profId,data){
+  if(!profId)return{pct:100,desde:''};const v=vigente(pctHist(prof(profId)),data);return v?{pct:+v.pct||0,desde:v.desde||''}:{pct:0,desde:''};
+}
+function calcItem(it,taxaPct,profId,fator,data){
+  const qtd=Math.max(1,num(it.qtd)||1),bruto=r2(qtd*num(it.valor));
+  const desc=r2(it.descTipo==='pct'?bruto*num(it.descVal)/100:num(it.descVal));
+  const base=Math.max(0,r2(bruto-desc)),taxa=r2(base*taxaPct/100),apos=r2(base-taxa);
+  const ant=r2(apos*(1-(fator==null?1:fator))),liq=r2(apos-ant);
+  const pct=it.pct!=null&&it.pct!==''?+it.pct:pctInfo(profId,data).pct;
+  const clin=r2(liq*pct/100);
+  return{qtd,bruto,desc,base,taxa,ant,liq,pct,clin,prof:r2(liq-clin)};
+}
+function calcFicha(f){
+  const taxaPct=f.taxaPct!=null&&f.taxaPct!==''?+f.taxaPct:taxaDe(f.forma,f.parcelas,f.profId,f.data);
+  const antPct=f.antecipPct!=null&&f.antecipPct!==''?+f.antecipPct:antecipDe(f.forma,f.parcelas,f.profId,f.antecipado,f.data);
+  const fator=fatorAntecip(antPct,f.parcelas);
+  const T={taxaPct,antPct,pct:null,qtd:0,bruto:0,desc:0,base:0,taxa:0,ant:0,liq:0,clin:0,prof:0,itens:[]};
+  (f.itens||[]).forEach(it=>{const c=calcItem(it,taxaPct,f.profId,fator,f.data);T.itens.push(c);if(T.pct==null)T.pct=c.pct;for(const k of['qtd','bruto','desc','base','taxa','ant','liq','clin','prof'])T[k]=r2(T[k]+c[k])});
+  return T;
+}
+
+/* ================= navegação ================= */
+const VIEWS=['atendimento','saida','movimento','fechamento','relatorios','cadastros','dados'];
+function rota(){const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'atendimento';
+  if(ehConf()&&['atendimento','saida','cadastros','dados'].includes(v))v='relatorios';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  if(v==='relatorios')renderRel();if(v==='movimento')renderMov();if(v==='fechamento')renderFech();scrollTo(0,0)}
+addEventListener('hashchange',rota);
+
+function confirmar(txt,soOk){return new Promise(res=>{const d=$('dlg');$('dlgTxt').textContent=txt;$('dlgNo').classList.toggle('hide',!!soOk);$('dlgYes').textContent=soOk?'OK':'Confirmar';
+  const fim=v=>{try{d.close()}catch(e){}$('dlgYes').onclick=$('dlgNo').onclick=null;res(v)};
+  $('dlgYes').onclick=()=>fim(true);$('dlgNo').onclick=()=>fim(false);d.oncancel=()=>fim(false);
+  try{d.showModal()}catch(e){res(true)}})}
+
+/* ================= listas e selects ================= */
+const opts=(arr,sel,vazio)=>(vazio!=null?`<option value="">${esc(vazio)}</option>`:'')+arr.map(o=>`<option value="${esc(o.v)}"${o.v===sel?' selected':''}>${esc(o.t)}</option>`).join('');
+function preencherSelects(){
+  const ps=[...S.profissionais].sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>({v:p.id,t:p.nome}));
+  let v=$('aProf').value;$('aProf').innerHTML=opts([{v:'',t:nomeClinica()+' (recebimento da clínica)'},...ps],v);
+  if(!v&&ps.length&&!$('aProf').dataset.touched)$('aProf').value=ps[0].v;
+  v=$('mProf').value;$('mProf').innerHTML=opts(ps,v,'Todos');
+  v=$('rProf').value;$('rProf').innerHTML=opts([...ps,{v:'_clinica',t:nomeClinica()+' (recebimentos da clínica)'}],v,'Todos');
+  v=$('aForma').value;$('aForma').innerHTML=opts(formas().map(f=>({v:f.nome,t:f.nome})),v||'Pix');
+  v=$('rForma').value;$('rForma').innerHTML=opts(formas().map(f=>({v:f.nome,t:f.nome})),v,'Todas');
+  v=$('tMaq').value;$('tMaq').innerHTML=opts([{v:'',t:'Máquina da clínica'},...ps.map(p=>({v:p.v,t:'Máquina de '+p.t}))],v);
+  const pacs=new Map();[...S.lancamentos].sort((a,b)=>String(a.data).localeCompare(String(b.data))).forEach(l=>{if(l.cli)pacs.set(norm(l.cli),l)});
+  $('dlCli').innerHTML=[...pacs.values()].map(l=>`<option value="${esc(l.cli)}">${esc(l.resp||'')}</option>`).join('');
+  $('dlCat').innerHTML=[...new Set([...CATEGORIAS,...S.saidas.map(s=>s.categoria).filter(Boolean)])].map(c=>`<option value="${esc(c)}">`).join('');
+  $('dlCartao').innerHTML=[...new Set(S.saidas.map(s=>s.cartao).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+}
+
+/* ================= ficha de atendimento ================= */
+let editAt=null;
+$('fAt').addEventListener('input',preview);
+$('aDoc').addEventListener('change',()=>{const on=$('aDoc').value!=='nenhum';$('aRecDataL').classList.toggle('hide',!on);if(on&&!$('aRecData').value)$('aRecData').value=hoje()});
+$('aProf').addEventListener('change',()=>{$('aProf').dataset.touched=1;if(fichaOrig){fichaOrig.pctFixa=false;fichaOrig.taxaFixa=false}parcVis();preview()});
+function parcVis(){const on=ehCredito($('aForma').value);$('aParcL').classList.toggle('hide',!on);if(!on)$('aParc').value='1';
+  const pode=on&&temDireito($('aProf').value,$('aData').value||hoje());$('aAntL').classList.toggle('hide',!pode);if(!pode)$('aAntec').checked=false}
+$('aData').addEventListener('change',()=>{if(fichaOrig){fichaOrig.taxaFixa=false;fichaOrig.pctFixa=false}parcVis();preview()});
+$('aAntec').addEventListener('change',()=>{fichaOrig&&(fichaOrig.taxaFixa=false);preview()});
+$('aForma').addEventListener('change',()=>{fichaOrig&&(fichaOrig.taxaFixa=false);parcVis();preview()});
+$('aParc').addEventListener('change',()=>{fichaOrig&&(fichaOrig.taxaFixa=false);preview()});
+// ao escolher um paciente já atendido antes, sugere o último responsável informado
+$('aCli').addEventListener('change',()=>{if($('aResp').value.trim())return;const n=norm($('aCli').value);
+  const l=[...S.lancamentos].filter(x=>norm(x.cli)===n&&x.resp).sort((a,b)=>String(b.data).localeCompare(String(a.data)))[0];if(l)$('aResp').value=l.resp});
+let fichaOrig=null;
+function lerFicha(){
+  const taxaPct=fichaOrig&&fichaOrig.taxaFixa?fichaOrig.taxaPct:null,antecipPct=fichaOrig&&fichaOrig.taxaFixa?fichaOrig.antecipPct:null;
+  return{data:$('aData').value||hoje(),profId:$('aProf').value,cli:$('aCli').value.trim(),forma:$('aForma').value,parcelas:ehCredito($('aForma').value)?+$('aParc').value||1:1,antecipado:ehCredito($('aForma').value)&&$('aAntec').checked,taxaPct,antecipPct,status:$('aStatus').value,
+    documento:$('aDoc').value,reciboData:$('aDoc').value!=='nenhum'?($('aRecData').value||hoje()):'',obs:$('aObs').value.trim(),
+    itens:[{proc:'',qtd:1,valor:num($('aValor').value),descTipo:$('aDescTipo').value==='pct'?'pct':'rs',descVal:num($('aDescVal').value),...(fichaOrig&&fichaOrig.pctFixa?{pct:fichaOrig.pct}:{})}]};
+}
+function preview(){
+  const f=lerFicha(),c=calcFicha(f);
+  $('cBruto').textContent=brl(c.bruto);$('cDesc').textContent=brl(-c.desc);$('cBase').textContent=brl(c.base);
+  $('cTaxaL').textContent='Taxa da máquina ('+pctTxt(c.taxaPct)+')';
+  const ti=taxaInfo(f.forma,f.parcelas,f.profId,f.data),fixa=fichaOrig&&fichaOrig.taxaFixa;
+  const pi=pctInfo(f.profId,f.data),pfixa=fichaOrig&&fichaOrig.pctFixa;
+  $('aPctInfo').textContent=!f.profId?'':pfixa?`Porcentagem da clínica mantida do lançamento original: ${pctTxt(c.pct)}`:
+    `Porcentagem da clínica: ${pctTxt(pi.pct)} (vigente em ${dataBR(f.data)}, válida desde ${desdeTxt(pi.desde)})`;
+  $('aTaxaAviso').textContent=!ehCartao(f.forma)&&!(ti.ok&&ti.pct)?'':!ehCartao(f.forma)?`Taxa de ${f.forma} (${maqNome(f.profId).toLowerCase()}): ${pctTxt(ti.pct)}`:fixa?'Taxa mantida do lançamento original: '+pctTxt(c.taxaPct):
+    !ti.ok?`⚠ ${maqNome(f.profId)} não tem taxa cadastrada para ${f.forma}. Cadastre em Cadastros → Taxas das máquinas (usando 0%).`:
+    maqNome(f.profId)+': taxa de '+pctTxt(ti.pct)+(ti.base?` (sem taxa própria para ${f.parcelas}x, usando a de 1x)`:'')+(ti.desde?`, válida desde ${dataBR(ti.desde)}`:'');$('cTaxa').textContent=brl(-c.taxa);
+  $('cAntL').textContent='Antecipação'+(c.antPct?` (${pctTxt(c.antPct)} a.m., ${f.parcelas||1}x)`:'');$('cAnt').textContent=brl(-c.ant);$('cAntRow').classList.toggle('hide',!c.ant);
+  if(ehCredito(f.forma)&&!fixa){
+    if(f.profId&&!temDireito(f.profId,f.data))$('aTaxaAviso').textContent+=` · Profissional sem direito à antecipação em ${dataBR(f.data)}: a clínica recebe sobre o valor sem antecipação.`;
+    else if(f.antecipado&&!taxaAntecip(f.profId,f.data))$('aTaxaAviso').textContent+=` · ⚠ ${maqNome(f.profId)} sem taxa de antecipação cadastrada.`;
+    else if(c.antPct)$('aTaxaAviso').textContent+=` · antecipação de ${pctTxt(c.antPct)} ao mês (juros compostos por parcela)`;}
+  $('cLiq').textContent=brl(c.liq);$('cProf').textContent=brl(c.prof);$('cClin2').textContent=brl(c.clin);$('cClin').textContent=brl(c.clin);
+}
+function limparFicha(){
+  editAt=null;fichaOrig=null;
+  ['aCli','aResp','aObs','aRecData','aValor','aDescVal'].forEach(i=>$(i).value='');$('aDescTipo').value='rs';$('aDoc').value='nenhum';$('aRecDataL').classList.add('hide');
+  $('aData').value=hoje();$('aParc').value='1';$('aAntec').checked=false;parcVis();$('aStatus').value='pago';
+  $('aTitle').textContent='Novo recebimento';$('aSave').textContent='Salvar recebimento';$('aCancel').classList.add('hide');preview();
+}
+$('aCancel').onclick=limparFicha;
+$('fAt').addEventListener('submit',async e=>{
+  e.preventDefault();const f=lerFicha();
+  if(f.itens[0].valor<=0){$('aMsg').textContent='Informe o valor.';return}
+  const c=calcFicha(f);
+  if(c.desc>c.bruto){$('aMsg').textContent='O desconto é maior que o valor.';return}
+  $('aSave').disabled=true;
+  const antigo=editAt?S.lancamentos.find(x=>x.id===editAt):null;
+  const obj={id:editAt||uid(),data:f.data,profId:f.profId,profNome:f.profId?profNome(f.profId):'Clínica',cli:f.cli,resp:$('aResp').value.trim(),
+    forma:f.forma,parcelas:f.parcelas,antecipado:!!(f.antecipado&&c.antPct),taxaPct:c.taxaPct,antecipPct:c.antPct,antecipacao:c.ant,bruto:c.bruto,desconto:c.desc,taxa:c.taxa,liquido:c.liq,valorProf:c.prof,valorClinica:c.clin,
+    status:f.status,documento:f.documento,reciboData:f.reciboData,obs:f.obs,itens:f.itens.map((i,k)=>({...i,pct:c.itens[k].pct})),criadoEm:antigo?antigo.criadoEm:Date.now()};
+  const ok=await salvar('lancamentos',obj);$('aSave').disabled=false;
+  if(ok){const msg=(editAt?'Recebimento atualizado. ':'Recebimento salvo. ')+brl(c.clin)+' para a clínica.';limparFicha();$('aMsg').textContent=msg;setTimeout(()=>$('aMsg').textContent='',6000)}
+});
+function editarFicha(id){
+  const l=S.lancamentos.find(x=>x.id===id);if(!l)return;
+  if(fechadosMap().has(id)){confirmar('Este recebimento já está num caixa fechado e não pode ser alterado. Um administrador pode reabrir o fechamento, se precisar.',true);return}
+  editAt=id;
+  const its=l.itens||[],c0=calcFicha({...l,taxaPct:0});
+  fichaOrig={taxaPct:l.taxaPct,antecipPct:l.antecipPct!=null&&l.antecipPct!==''?+l.antecipPct:0,taxaFixa:true,pct:its.length===1&&its[0].pct!=null?its[0].pct:(c0.liq?r2(c0.clin/c0.liq*100):null),pctFixa:true};
+  if(fichaOrig.pct==null)fichaOrig.pctFixa=false;
+  $('aData').value=l.data;$('aProf').value=l.profId||'';$('aCli').value=l.cli||'';$('aResp').value=l.resp||'';
+  if(l.forma&&![...$('aForma').options].some(o=>o.value===l.forma))$('aForma').insertAdjacentHTML('beforeend',`<option>${esc(l.forma)}</option>`);
+  $('aForma').value=l.forma||'';$('aParc').value=String(+l.parcelas||1);parcVis();$('aAntec').checked=!!l.antecipado;$('aStatus').value=l.status||'pago';
+  $('aDoc').value=docDe(l);$('aRecData').value=l.reciboData||'';$('aRecDataL').classList.toggle('hide',docDe(l)==='nenhum');$('aObs').value=l.obs||'';
+  if(its.length===1){$('aValor').value=numTxt(num(its[0].valor)*Math.max(1,num(its[0].qtd)||1));$('aDescVal').value=numTxt(its[0].descVal);$('aDescTipo').value=its[0].descTipo==='pct'?'pct':'rs'}
+  else{$('aValor').value=numTxt(c0.bruto);$('aDescVal').value=numTxt(c0.desc);$('aDescTipo').value='rs'}
+  $('aTitle').textContent='Editar recebimento de '+dataBR(l.data);$('aSave').textContent='Salvar alterações';$('aCancel').classList.remove('hide');
+  preview();location.hash='atendimento';
+}
+
+/* ================= saídas ================= */
+let editSai=null,nfNova=null,nfAtual=null;
+function cartaoVis(){$('sCartaoL').classList.toggle('hide',!/^Cartão/.test($('sForma').value))}
+$('sForma').addEventListener('change',cartaoVis);
+function nfMostrar(){
+  const box=$('sNfBox');
+  if(nfNova){box.classList.remove('hide');$('sNfPrev').classList.toggle('hide',!nfNova.preview);if(nfNova.preview)$('sNfPrev').src=nfNova.preview;$('sNfTxt').textContent=nfNova.nome+(ONLINE?'':' (na demonstração a nota não é guardada)')}
+  else if(nfAtual&&nfAtual.url){box.classList.remove('hide');$('sNfPrev').classList.add('hide');$('sNfTxt').innerHTML=`Nota anexada: <a href="${esc(httpsUrl(nfAtual.url))}" target="_blank" rel="noopener">${esc(nfAtual.nome||'ver nota')}</a>`}
+  else box.classList.add('hide');
+}
+async function prepArquivo(file){
+  const ler=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+  if(file.type.startsWith('image/')){
+    try{const url=URL.createObjectURL(file);const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+      const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);const d=c.toDataURL('image/jpeg',.82);
+      return{nome:file.name.replace(/\.[^.]+$/,'')+'.jpg',mime:'image/jpeg',b64:d.split(',')[1],preview:d}}catch(e){}
+  }
+  if(file.size>15*1024*1024)throw new Error('Arquivo maior que 15 MB.');
+  const d=await ler(file);return{nome:file.name,mime:file.type||'application/octet-stream',b64:d.split(',')[1],preview:file.type.startsWith('image/')?d:''};
+}
+$('sNf').addEventListener('change',async()=>{const f=$('sNf').files[0];if(!f)return;$('sMsg').textContent='Preparando arquivo…';
+  try{nfNova=await prepArquivo(f);$('sMsg').textContent=''}catch(e){$('sMsg').textContent='Erro no arquivo: '+erroTxt(e);nfNova=null}nfMostrar()});
+$('sNfRm').onclick=()=>{nfNova=null;nfAtual=null;$('sNf').value='';nfMostrar()};
+function limparSaida(){
+  editSai=null;nfNova=null;nfAtual=null;$('fSai').reset();$('sData').value=hoje();$('sCompMes').checked=true;cartaoVis();nfMostrar();
+  $('sTitle').textContent='Nova saída';$('sSave').textContent='Salvar saída';$('sCancel').classList.add('hide');
+}
+$('sCancel').onclick=limparSaida;
+$('fSai').addEventListener('submit',async e=>{
+  e.preventDefault();const valor=num($('sValor').value);
+  if(valor<=0){$('sMsg').textContent='Informe o valor.';return}
+  const antigo=editSai?S.saidas.find(x=>x.id===editSai):null;
+  const obj={id:editSai||uid(),data:$('sData').value||hoje(),descricao:$('sDesc').value.trim(),categoria:$('sCat').value.trim(),fornecedor:$('sForn').value.trim(),valor,
+    forma:$('sForma').value,cartao:/^Cartão/.test($('sForma').value)?$('sCartao').value.trim():'',status:$('sStatus').value,competencia:$('sCompInfo').checked?'info':'mes',
+    nfUrl:nfAtual?nfAtual.url:'',nfId:nfAtual?nfAtual.id:'',nfNome:nfAtual?nfAtual.nome:'',obs:$('sObs').value.trim(),criadoEm:antigo?antigo.criadoEm:Date.now()};
+  $('sSave').disabled=true;
+  if(nfNova&&ONLINE){$('sMsg').textContent='Enviando a nota fiscal ao Drive…';
+    try{const ext=(nfNova.nome.match(/\.[^.]+$/)||[''])[0];const r=await gs('salvarArquivo',`NF ${obj.data} ${obj.descricao}${ext}`.replace(/[\\/:*?"<>|]/g,'-'),nfNova.mime,nfNova.b64);obj.nfUrl=r.url;obj.nfId=r.id;obj.nfNome=r.nome}
+    catch(e){$('sSave').disabled=false;$('sMsg').textContent='Não enviou a nota: '+erroTxt(e);return}}
+  const ok=await salvar('saidas',obj);$('sSave').disabled=false;
+  if(ok){const m=(editSai?'Saída atualizada: ':'Saída salva: ')+brl(valor)+(obj.competencia==='info'?' (informativa)':'');limparSaida();$('sMsg').textContent=m;setTimeout(()=>$('sMsg').textContent='',6000)}
+});
+function editarSaida(id){
+  const s=S.saidas.find(x=>x.id===id);if(!s)return;limparSaida();editSai=id;
+  $('sData').value=s.data;$('sValor').value=numTxt(s.valor);$('sDesc').value=s.descricao||'';$('sCat').value=s.categoria||'';$('sForn').value=s.fornecedor||'';
+  if(s.forma&&![...$('sForma').options].some(o=>o.value===s.forma))$('sForma').insertAdjacentHTML('beforeend',`<option>${esc(s.forma)}</option>`);
+  $('sForma').value=s.forma||'Pix';$('sCartao').value=s.cartao||'';$('sStatus').value=s.status||'pago';(s.competencia==='info'?$('sCompInfo'):$('sCompMes')).checked=true;$('sObs').value=s.obs||'';
+  nfAtual=s.nfUrl?{url:s.nfUrl,id:s.nfId,nome:s.nfNome}:null;cartaoVis();nfMostrar();
+  $('sTitle').textContent='Editar saída de '+dataBR(s.data);$('sSave').textContent='Salvar alterações';$('sCancel').classList.remove('hide');location.hash='saida';
+}
+
+/* ================= movimento ================= */
+function renderMov(){
+  const mes=$('mMes').value,tp=$('mTipo').value,pf=$('mProf').value,rc=$('mRec').value,q=norm($('mBusca').value);
+  const at=tp==='sai'?[]:S.lancamentos.filter(l=>(!mes||String(l.data).startsWith(mes))&&(!pf||l.profId===pf)&&docOk(rc,l)&&(!q||norm([l.cli,l.resp,l.obs,profNome(l.profId)].join(' ')).includes(q))).map(l=>({t:'at',d:l.data,c:l.criadoEm,o:l}));
+  const sa=(tp==='at'||pf||rc)?[]:S.saidas.filter(s=>(!mes||String(s.data).startsWith(mes))&&(!q||norm([s.descricao,s.categoria,s.fornecedor,s.obs,s.cartao].join(' ')).includes(q))).map(s=>({t:'sai',d:s.data,c:s.criadoEm,o:s}));
+  const ls=[...at,...sa].sort((a,b)=>String(b.d).localeCompare(String(a.d))||(b.c||0)-(a.c||0));
+  let ent=0,cl=0,sai=0,semRec=0;const fm=fechadosMap();
+  $('mBody').innerHTML=ls.map(({t,o})=>{
+    if(t==='at'){const c=calcFicha(o);ent+=c.base;cl+=c.clin;if(docDe(o)==='nenhum')semRec++;
+      return`<tr><td>${dataBR(o.data)}</td><td>Recebimento</td><td>${esc(o.cli)}${o.resp?`<div class="muted">${esc(o.resp)}</div>`:''}</td><td>${esc(profNome(o.profId))}</td><td>${o.obs?`<span class="muted">${esc(o.obs)}</span>`:''}</td><td>${esc(formaTxt(o))}</td><td class="n">${brl(c.base)}</td><td class="n">${brl(c.clin)}</td>
+      <td>${docDe(o)!=='nenhum'?`<span class="badge ok">${esc(docTxt(o))}</span>`:ehConf()?'<span class="muted">Nenhum</span>':`<div class="row"><button class="sm" data-rec="${esc(o.id)}">Recibo hoje</button><button class="sm" data-nfe="${esc(o.id)}">NF-e hoje</button></div>`}</td>
+      <td>${o.status==='pendente'&&!ehConf()?`<button class="sm" data-pagar="${esc(o.id)}">Pendente → pago</button>`:o.status==='pendente'?'Pendente':'Pago'}</td>
+      <td>${ehConf()?(fm.has(o.id)?`<span class="badge ok">Caixa nº ${esc(fm.get(o.id).numero)}</span>`:''):fm.has(o.id)?`<span class="badge ok" title="Recebimento travado pelo fechamento de caixa">Caixa nº ${esc(fm.get(o.id).numero)} fechado</span>`:`<div class="row"><button class="sm" data-edit="${esc(o.id)}">Editar</button><button class="sm del" data-del="${esc(o.id)}">Excluir</button></div>`}</td></tr>`}
+    const info=o.competencia==='info';if(!info)sai+=num(o.valor);
+    return`<tr><td>${dataBR(o.data)}</td><td><span class="badge sai">${info?'Saída informativa':'Saída'}</span></td><td>${esc(o.descricao)}${o.fornecedor?`<div class="muted">${esc(o.fornecedor)}</div>`:''}</td><td></td><td>${esc(o.categoria)}${o.obs?`<div class="muted">${esc(o.obs)}</div>`:''}</td><td>${esc(o.forma)}${o.cartao?`<div class="muted">${esc(o.cartao)}</div>`:''}</td><td class="n">${brl(o.valor)}</td><td class="n">${info?'—':brl(-num(o.valor))}</td>
+    <td>${httpsUrl(o.nfUrl)?`<a href="${esc(o.nfUrl)}" target="_blank" rel="noopener">Ver nota</a>`:'<span class="muted">Sem nota</span>'}</td>
+    <td>${o.status==='pendente'?`<button class="sm" data-spagar="${esc(o.id)}">A pagar → pago</button>`:'Pago'}</td>
+    <td><div class="row"><button class="sm" data-sedit="${esc(o.id)}">Editar</button><button class="sm del" data-sdel="${esc(o.id)}">Excluir</button></div></td></tr>`}).join('')||'<tr><td colspan="11" class="muted">Nenhum lançamento neste filtro.</td></tr>';
+  $('mResumo').textContent=`${ls.length} lançamento(s) · Recebimentos ${brl(ent)} · Clínica ${brl(cl)} · Saídas do mês ${brl(sai)} · Saldo ${brl(cl-sai)}`+(semRec?` · ${semRec} sem documento`:'');
+}
+['mMes','mTipo','mProf','mRec','mBusca'].forEach(i=>$(i).addEventListener('input',renderMov));
+$('mBody').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.edit)editarFicha(d.edit);
+  if(d.sedit)editarSaida(d.sedit);
+  if(d.rec||d.nfe){const l=S.lancamentos.find(x=>x.id===(d.rec||d.nfe));if(l)salvar('lancamentos',{...l,documento:d.rec?'recibo':'nfe',reciboData:hoje()})}
+  if(d.pagar){const l=S.lancamentos.find(x=>x.id===d.pagar);if(l)salvar('lancamentos',{...l,status:'pago'})}
+  if(d.spagar){const s=S.saidas.find(x=>x.id===d.spagar);if(s)salvar('saidas',{...s,status:'pago'})}
+  if(d.del){const l=S.lancamentos.find(x=>x.id===d.del);if(l&&await confirmar(`Excluir a ficha de ${dataBR(l.data)} (${l.cli||'sem paciente'}, ${brl(l.bruto)})? Não dá para desfazer.`))remover('lancamentos',l.id)}
+  if(d.sdel){const s=S.saidas.find(x=>x.id===d.sdel);if(s&&await confirmar(`Excluir a saída "${s.descricao}" de ${dataBR(s.data)} (${brl(s.valor)})? A foto da nota continua no Drive.`))remover('saidas',s.id)}
+});
+
+/* ================= fechamento de caixa ================= */
+const addDias=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const addMes=s=>{const d=new Date(s+'T12:00:00');d.setMonth(d.getMonth()+1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const PER={semanal:'Semanal',quinzenal:'Quinzenal',mensal:'Mensal'};
+const fechadosMap=()=>{const m=new Map();S.fechamentos.forEach(f=>(f.ids||[]).forEach(i=>m.set(i,f)));return m};
+const fechDe=profId=>S.fechamentos.filter(f=>f.profId===profId).sort((a,b)=>String(b.fim).localeCompare(String(a.fim))||(+b.numero||0)-(+a.numero||0));
+const ultimoFech=profId=>fechDe(profId)[0]||null;
+function proximoFech(p){const u=ultimoFech(p.id);if(!u||!p.periodicidade)return'';return p.periodicidade==='semanal'?addDias(u.fim,7):p.periodicidade==='quinzenal'?addDias(u.fim,15):addMes(u.fim)}
+function apurar(profId,fim){
+  const fm=fechadosMap(),u=ultimoFech(profId);
+  const abertos=S.lancamentos.filter(l=>l.profId===profId&&!fm.has(l.id)&&String(l.data)<=fim).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+  const inc=abertos.filter(l=>(l.status||'pago')==='pago'),pend=abertos.filter(l=>l.status==='pendente');
+  const inicio=u?addDias(u.fim,1):(inc[0]?inc[0].data:fim);
+  const T={qtd:inc.length,bruto:0,desc:0,taxa:0,ant:0,liq:0,prof:0,clin:0};
+  inc.forEach(l=>{const c=calcFicha(l);for(const k of['bruto','desc','taxa','ant','liq','prof','clin'])T[k]=r2(T[k]+c[k])});
+  const pendV=r2(pend.reduce((a,l)=>a+calcFicha(l).base,0));
+  return{u,inicio,fim,inc,pend,pendV,T,atrasados:inc.filter(l=>String(l.data)<inicio)};
+}
+function linhasRec(ls){return ls.map(l=>{const c=calcFicha(l);return`<tr><td>${dataBR(l.data)}</td><td>${esc(l.cli)}${l.resp?`<div class="muted">${esc(l.resp)}</div>`:''}</td><td>${esc(formaTxt(l))}</td><td class="n">${brl(c.bruto)}</td><td class="n">${brl(c.desc)}</td><td class="n">${brl(c.taxa)}</td><td class="n">${brl(c.ant)}</td><td class="n">${brl(c.liq)}</td><td class="n">${pctTxt(c.pct)}</td><td class="n">${brl(c.prof)}</td><td class="n">${brl(c.clin)}</td></tr>`}).join('')}
+const HEAD_REC='<tr><th>Data</th><th>Paciente</th><th>Forma</th><th class="n">Bruto</th><th class="n">Desconto</th><th class="n">Taxa máquina</th><th class="n">Antecipação</th><th class="n">Líquido</th><th class="n">% clínica</th><th class="n">Profissional</th><th class="n">Clínica</th></tr>';
+const kpisFech=T=>`<div class="kpis"><div><span class="muted" style="color:inherit">Recebimentos</span><b>${T.qtd}</b></div><div><span class="muted" style="color:inherit">Total recebido (bruto)</span><b>${brl(T.bruto)}</b></div><div><span class="muted" style="color:inherit">Descontos</span><b>${brl(T.desc)}</b></div><div><span class="muted" style="color:inherit">Taxas da máquina</span><b>${brl(T.taxa)}</b></div><div><span class="muted" style="color:inherit">Antecipação</span><b>${brl(T.ant||0)}</b></div><div><span class="muted" style="color:inherit">Líquido</span><b>${brl(T.liq)}</b></div><div><span class="muted" style="color:inherit">Fica com o profissional</span><b>${brl(T.prof)}</b></div><div class="hl"><span class="muted" style="color:inherit">Valor a pagar à clínica</span><b>${brl(T.clin)}</b></div></div>`;
+function renderFech(){
+  const ps=[...S.profissionais].sort((a,b)=>a.nome.localeCompare(b.nome)),h=hoje();
+  let v=$('fxProf').value;$('fxProf').innerHTML=opts(ps.map(p=>({v:p.id,t:p.nome})),v,'Escolha o profissional…');
+  v=$('fxHProf').value;$('fxHProf').innerHTML=opts(ps.map(p=>({v:p.id,t:p.nome})),v,'Todos');
+  $('fxSit').innerHTML=ps.map(p=>{const u=ultimoFech(p.id),prox=proximoFech(p),a=apurar(p.id,h);
+    const st=!prox?'':prox<h?'<span class="badge atras">Atrasado</span>':prox===h?'<span class="badge pend">Vence hoje</span>':'<span class="badge ok">Em dia</span>';
+    return`<tr><td>${esc(p.nome)}</td><td>${PER[p.periodicidade]||'<span class="muted">não definida</span>'}</td><td>${u?`nº ${u.numero} · até ${dataBR(u.fim)}`:'<span class="muted">nenhum</span>'}</td><td>${prox?dataBR(prox)+' '+st:'—'}</td><td class="n">${brl(a.T.clin)}<div class="muted">${a.T.qtd} recebimento(s)</div></td><td><button class="sm" data-fx="${esc(p.id)}">Fechar</button></td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Cadastre os profissionais primeiro.</td></tr>';
+  prevFech();renderHist();
+}
+function prevFech(){
+  const pid=$('fxProf').value,fim=$('fxFim').value||hoje();
+  if(!pid){$('fxUlt').textContent='';$('fxPrev').innerHTML='';$('fxFechar').disabled=true;return}
+  const a=apurar(pid,fim);$('fxFechar').disabled=false;
+  $('fxUlt').innerHTML=(a.u?`Último fechamento: <b>nº ${esc(a.u.numero)}</b>, até ${dataBR(a.u.fim)} (feito em ${dataBR(a.u.fechadoData)}${a.u.fechadoPor?' por '+esc(a.u.fechadoPor):''}).`:'Primeiro fechamento deste profissional.')+` Este fechamento: <b>${dataBR(a.inicio)} a ${dataBR(fim)}</b>.`;
+  if(a.u&&fim<=a.u.fim){$('fxPrev').innerHTML=`<p style="color:var(--red)">A data precisa ser depois do último fechamento (${dataBR(a.u.fim)}).</p>`;$('fxFechar').disabled=true;return}
+  $('fxPrev').innerHTML=kpisFech(a.T)+
+    (a.atrasados.length?`<p class="muted">⚠ ${a.atrasados.length} recebimento(s) com data anterior ao período foram lançados depois do último fechamento e entram neste.</p>`:'')+
+    (a.pend.length?`<p class="muted">${a.pend.length} recebimento(s) pendente(s) (${brl(a.pendV)}) não entram; vão para o fechamento em que forem marcados como pagos.</p>`:'')+
+    `<div class="scroll"><table class="stack"><thead>${HEAD_REC}</thead><tbody>${linhasRec(a.inc)||'<tr><td colspan="11" class="muted">Nenhum recebimento em aberto até esta data.</td></tr>'}</tbody></table></div>`;
+}
+['fxProf','fxFim'].forEach(i=>$(i).addEventListener('input',prevFech));
+$('fxFechar').onclick=async()=>{
+  const pid=$('fxProf').value,fim=$('fxFim').value||hoje();if(!pid)return;
+  const a=apurar(pid,fim);if(a.u&&fim<=a.u.fim)return;
+  if(!await confirmar(`Fechar o caixa de ${profNome(pid)} de ${dataBR(a.inicio)} a ${dataBR(fim)}?\n${a.T.qtd} recebimento(s). Valor a pagar à clínica: ${brl(a.T.clin)}.\nDepois de fechado, esses recebimentos não podem mais ser alterados.`))return;
+  const f={id:uid(),numero:fechDe(pid).reduce((m,x)=>Math.max(m,+x.numero||0),0)+1,profId:pid,profNome:profNome(pid),inicio:a.inicio,fim,fechadoData:hoje(),fechadoEm:Date.now(),fechadoPor:usuario?usuario.nome:'',
+    qtd:a.T.qtd,bruto:a.T.bruto,desconto:a.T.desc,taxa:a.T.taxa,antecipacao:a.T.ant,liquido:a.T.liq,valorProf:a.T.prof,valorClinica:a.T.clin,ids:a.inc.map(l=>l.id),
+    acertoPago:false,acertoData:'',acertoForma:'',obs:$('fxObs').value.trim(),criadoEm:Date.now()};
+  $('fxFechar').disabled=true;const ok=await salvar('fechamentos',f);$('fxFechar').disabled=false;
+  if(ok){$('fxObs').value='';$('fxMsg').textContent=`Caixa fechado: nº ${f.numero}.`;mostrarComp(f.id)}
+};
+function mostrarComp(id){
+  const f=S.fechamentos.find(x=>x.id===id);if(!f)return;
+  const ls=(f.ids||[]).map(i=>S.lancamentos.find(l=>l.id===i)).filter(Boolean).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+  const T={qtd:f.qtd,bruto:f.bruto,desc:f.desconto,taxa:f.taxa,ant:num(f.antecipacao),liq:f.liquido,prof:f.valorProf,clin:f.valorClinica};
+  $('fxComp').innerHTML=`<div class="row" style="justify-content:space-between;align-items:start"><div><div class="sub" style="margin:0">ALEGRA SAÚDE INFANTIL · FECHAMENTO DE CAIXA</div><h3 style="margin-top:6px">${esc(f.profNome||profNome(f.profId))} — nº ${esc(f.numero)}</h3>
+    <div class="muted">Período: <b>${dataBR(f.inicio)} a ${dataBR(f.fim)}</b> · Fechado em ${dataBR(f.fechadoData)}${f.fechadoPor?' por '+esc(f.fechadoPor):''}</div></div>
+    <button class="sm noprint" type="button" data-fxclose>Fechar comprovante</button></div>
+    ${kpisFech(T)}
+    <div class="scroll"><table class="stack"><thead>${HEAD_REC}</thead><tbody>${linhasRec(ls)||'<tr><td colspan="11" class="muted">Nenhum recebimento neste fechamento.</td></tr>'}</tbody>
+    <tfoot><tr><td colspan="3"><b>Total</b></td><td class="n"><b>${brl(T.bruto)}</b></td><td class="n"><b>${brl(T.desc)}</b></td><td class="n"><b>${brl(T.taxa)}</b></td><td class="n"><b>${brl(T.ant)}</b></td><td class="n"><b>${brl(T.liq)}</b></td><td></td><td class="n"><b>${brl(T.prof)}</b></td><td class="n"><b>${brl(T.clin)}</b></td></tr></tfoot></table></div>
+    ${f.obs?`<p><b>Observações:</b> ${esc(f.obs)}</p>`:''}
+    <p style="font-size:18px">Acerto: ${f.acertoPago?`<span class="badge ok">Pago em ${dataBR(f.acertoData)} · ${esc(f.acertoForma)}</span>`:'<span class="badge pend">Pendente</span>'} &nbsp; Valor: <b>${brl(T.clin)}</b></p>
+    ${f.acertoPago||ehConf()?'':`<div class="grid noprint" style="align-items:end"><label>Data do pagamento<input type="date" id="fxAcData" value="${hoje()}"></label><label>Pago com<select id="fxAcForma"><option>Pix</option><option>Dinheiro</option><option>Cartão de débito</option><option>Cartão de crédito</option></select></label><button class="pri" type="button" data-fxpagar="${esc(f.id)}">Registrar pagamento do acerto</button></div>`}
+    <div class="ass"><div>${esc(f.profNome||profNome(f.profId))}<br><span class="muted">Profissional</span></div><div>Alegra Saúde Infantil<br><span class="muted">Clínica</span></div></div>
+    <div class="row noprint" style="margin-top:20px"><button type="button" class="pri" data-fxpdf="${esc(f.id)}">Gerar PDF</button><button type="button" data-fxprint>Imprimir</button><button type="button" data-fxdrive="${esc(f.id)}">Gerar planilha no Drive</button><button type="button" data-fxcsv="${esc(f.id)}">Copiar (CSV)</button>${usuario&&usuario.admin?`<button type="button" class="del" data-fxreabrir="${esc(f.id)}">Reabrir (excluir fechamento)</button>`:''}<span class="muted" id="fxCMsg"></span></div>
+    <textarea id="fxCsvBox" class="hide noprint" rows="5" readonly></textarea>`;
+  $('fxComp').classList.remove('hide');$('fxComp').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function linhasFech(f){
+  const ls=(f.ids||[]).map(i=>S.lancamentos.find(l=>l.id===i)).filter(Boolean).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+  const L=[[`Alegra Saúde Infantil - Fechamento de caixa nº ${f.numero} - ${f.profNome}`],[`Período: ${dataBR(f.inicio)} a ${dataBR(f.fim)}`,`Fechado em ${dataBR(f.fechadoData)}`,f.fechadoPor?'Por '+f.fechadoPor:''],[],
+    ['Data','Paciente','Responsável','Forma','Bruto','Desconto','Taxa máquina','Antecipação','Líquido','% clínica','Profissional','Clínica']];
+  ls.forEach(l=>{const c=calcFicha(l);L.push([dataBR(l.data),l.cli||'',l.resp||'',formaTxt(l),c.bruto,c.desc,c.taxa,c.ant,c.liq,pctTxt(c.pct),c.prof,c.clin])});
+  L.push(['Total','','','',f.bruto,f.desconto,f.taxa,num(f.antecipacao),f.liquido,'',f.valorProf,f.valorClinica]);L.push([]);
+  L.push(['Valor a pagar à clínica',f.valorClinica]);L.push(['Acerto',f.acertoPago?`Pago em ${dataBR(f.acertoData)} (${f.acertoForma})`:'Pendente']);if(f.obs)L.push(['Observações',f.obs]);
+  return L;
+}
+$('fxComp').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('fxclose' in d){$('fxComp').classList.add('hide');return}
+  if(d.fxpdf){const f=S.fechamentos.find(x=>x.id===d.fxpdf);if(f)gerarPdfUI(pdfFechamento(f),$('fxCMsg'),b);return}
+  if('fxprint' in d){try{window.print()}catch(err){$('fxCMsg').textContent='Impressão indisponível aqui; use "Gerar planilha no Drive".'}return}
+  const f=S.fechamentos.find(x=>x.id===(d.fxpagar||d.fxdrive||d.fxcsv||d.fxreabrir));if(!f)return;
+  if(d.fxpagar){if(!await confirmar(`Registrar que ${f.profNome} pagou ${brl(f.valorClinica)} à clínica em ${dataBR($('fxAcData').value||hoje())}?`))return;
+    if(await salvar('fechamentos',{...f,acertoPago:true,acertoData:$('fxAcData').value||hoje(),acertoForma:$('fxAcForma').value}))mostrarComp(f.id)}
+  if(d.fxdrive){if(!ONLINE){$('fxCMsg').textContent='Disponível na versão oficial (planilha Google).';return}$('fxCMsg').textContent='Gerando…';
+    try{const url=await gs('exportarRelatorio',`Fechamento ${f.numero} - ${f.profNome} - ${dataBR(f.inicio).replace(/\//g,'-')} a ${dataBR(f.fim).replace(/\//g,'-')}`,linhasFech(f));$('fxCMsg').innerHTML=httpsUrl(url)?`Planilha criada. <a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a>`:'Planilha criada.'}catch(err){$('fxCMsg').textContent='Erro: '+erroTxt(err)}}
+  if(d.fxcsv){const t=linhasFech(f).map(r=>r.map(csvCel).join(';')).join('\n');try{await navigator.clipboard.writeText(t);$('fxCMsg').textContent='Copiado.'}catch(err){$('fxCsvBox').value=t;$('fxCsvBox').classList.remove('hide');$('fxCsvBox').select()}}
+  if(d.fxreabrir){if(!await confirmar(`Reabrir o fechamento nº ${f.numero} de ${f.profNome}? Os ${f.qtd} recebimento(s) voltam a ficar em aberto e poderão ser alterados.`))return;
+    await remover('fechamentos',f.id);$('fxComp').classList.add('hide')}
+});
+function renderHist(){
+  const pf=$('fxHProf').value,ano=$('fxHAno').value,ac=$('fxHAc').value;
+  const ls=S.fechamentos.filter(f=>(!pf||f.profId===pf)&&(!ano||String(f.fim).startsWith(ano))&&(!ac||(ac==='pago')===!!f.acertoPago)).sort((a,b)=>String(b.fim).localeCompare(String(a.fim))||(+b.numero||0)-(+a.numero||0));
+  const T={qtd:0,bruto:0,taxa:0,prof:0,clin:0,pend:0};
+  $('fxHist').innerHTML=ls.map(f=>{T.qtd+=+f.qtd||0;T.bruto=r2(T.bruto+num(f.bruto));T.taxa=r2(T.taxa+num(f.taxa));T.prof=r2(T.prof+num(f.valorProf));T.clin=r2(T.clin+num(f.valorClinica));if(!f.acertoPago)T.pend=r2(T.pend+num(f.valorClinica));
+    return`<tr><td>${esc(f.numero)}</td><td>${esc(f.profNome||profNome(f.profId))}</td><td>${dataBR(f.inicio)} a ${dataBR(f.fim)}</td><td>${dataBR(f.fechadoData)}${f.fechadoPor?`<div class="muted">${esc(f.fechadoPor)}</div>`:''}</td><td class="n">${esc(f.qtd)}</td><td class="n">${brl(f.bruto)}</td><td class="n">${brl(f.taxa)}</td><td class="n">${brl(f.valorProf)}</td><td class="n">${brl(f.valorClinica)}</td>
+    <td>${f.acertoPago?`<span class="badge ok">Pago ${dataBR(f.acertoData)}</span>`:'<span class="badge pend">Pendente</span>'}</td><td><button class="sm" data-fxver="${esc(f.id)}">Ver comprovante</button></td></tr>`}).join('')||'<tr><td colspan="11" class="muted">Nenhum fechamento.</td></tr>';
+  $('fxHFoot').innerHTML=ls.length?`<tr><td colspan="4"><b>Total</b>${T.pend?`<div class="muted">Acertos pendentes: ${brl(T.pend)}</div>`:''}</td><td class="n"><b>${T.qtd}</b></td><td class="n"><b>${brl(T.bruto)}</b></td><td class="n"><b>${brl(T.taxa)}</b></td><td class="n"><b>${brl(T.prof)}</b></td><td class="n"><b>${brl(T.clin)}</b></td><td colspan="2"></td></tr>`:'';
+  return ls;
+}
+['fxHProf','fxHAno','fxHAc'].forEach(i=>$(i).addEventListener('input',renderHist));
+$('fxHist').addEventListener('click',e=>{const b=e.target.closest('[data-fxver]');if(b)mostrarComp(b.dataset.fxver)});
+$('fxSit').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;$('fxProf').value=b.dataset.fx;$('fxFim').value=hoje();prevFech();$('fxNovo').scrollIntoView({behavior:'smooth',block:'start'})});
+$('fxHDrive').onclick=async()=>{
+  if(!ONLINE){$('fxHMsg').textContent='Disponível na versão oficial (planilha Google).';return}
+  const ls=renderHist(),L=[['Alegra Saúde Infantil - Histórico de fechamentos de caixa'],[],['Nº','Profissional','Início','Fim','Fechado em','Fechado por','Recebimentos','Bruto','Descontos','Taxas','Antecipação','Líquido','Profissional','Clínica','Acerto','Data do acerto','Forma do acerto','Observações']];
+  ls.forEach(f=>L.push([f.numero,f.profNome,dataBR(f.inicio),dataBR(f.fim),dataBR(f.fechadoData),f.fechadoPor||'',+f.qtd||0,num(f.bruto),num(f.desconto),num(f.taxa),num(f.antecipacao),num(f.liquido),num(f.valorProf),num(f.valorClinica),f.acertoPago?'Pago':'Pendente',dataBR(f.acertoData),f.acertoForma||'',f.obs||'']));
+  $('fxHMsg').textContent='Gerando…';
+  try{const url=await gs('exportarRelatorio','Histórico de fechamentos Alegra',L);$('fxHMsg').innerHTML=httpsUrl(url)?`Planilha criada. <a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a>`:'Planilha criada.'}catch(err){$('fxHMsg').textContent='Erro: '+erroTxt(err)}
+};
+
+/* ================= relatórios ================= */
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function periodo(){
+  const per=$('rPer').value;
+  if(per==='mes'){const m=$('rMes').value||hoje().slice(0,7);return{de:m+'-01',ate:m+'-31',titulo:MESES[+m.slice(5)-1]+'/'+m.slice(0,4)}}
+  if(per==='ano'){const a=$('rAno').value||hoje().slice(0,4);return{de:a+'-01-01',ate:a+'-12-31',titulo:a}}
+  if(per==='int')return{de:$('rDe').value||'0000',ate:$('rAte').value||'9999',titulo:dataBR($('rDe').value)+' a '+dataBR($('rAte').value)};
+  return{de:'0000',ate:'9999',titulo:'todo o histórico'};
+}
+const TIPO_OK={dinheiro:t=>t==='Dinheiro',pix:t=>t==='Pix',transferencia:t=>t==='Transferência',cartoes:t=>/^Cartão/.test(t),credito:t=>t==='Cartão de crédito',debito:t=>t==='Cartão de débito',outros:t=>t==='Outros'};
+const chave={tipo:f=>tipoPag(f.forma),forma:f=>tipoPag(f.forma),taxa:(f,it,c)=>String(c.taxaPct),parc:f=>String(+f.parcelas||1),prof:(f)=>profNome(f.profId),proc:(f,it)=>it.proc||'(sem procedimento)',dia:f=>f.data,mes:f=>String(f.data).slice(0,7),cli:f=>f.cli||'(sem paciente)'};
+const rotulo={tipo:'Tipo de pagamento',taxa:'Taxa da máquina',parc:'Parcelas',prof:'Profissional',forma:'Forma de pagamento',dia:'Dia',mes:'Mês',cli:'Paciente'};
+const fmtChave=(g,k)=>g==='taxa'?pctTxt(+k):g==='parc'?(+k>1?k+'x':'À vista (1x)'):g==='dia'?dataBR(k):g==='mes'?MESES[+k.slice(5)-1]+'/'+k.slice(0,4):k;
+let R=null;
+function renderRel(){
+  const per=$('rPer').value;
+  $('rMesL').classList.toggle('hide',per!=='mes');$('rAnoL').classList.toggle('hide',per!=='ano');
+  $('rDeL').classList.toggle('hide',per!=='int');$('rAteL').classList.toggle('hide',per!=='int');
+  if(ehConf()){$('rProf').value=usuario.profId||'';$('rProf').disabled=true}
+  const{de,ate,titulo}=periodo(),g=$('rGrp').value,pf=ehConf()?usuario.profId:$('rProf').value,fo=$('rForma').value,st=$('rStatus').value,rc=$('rRec').value,tp=$('rTipo').value,pa=$('rParc').value,an=$('rAnt').value;
+  const fichas=S.lancamentos.filter(f=>f.data>=de&&f.data<=ate&&(!pf||(pf==='_clinica'?!f.profId:f.profId===pf))&&(!fo||norm(f.forma)===norm(fo))&&(!st||(f.status||'pago')===st)&&docOk(rc,f)&&(!tp||TIPO_OK[tp](tipoPag(f.forma)))&&(!pa||(+f.parcelas||1)===+pa)&&(!an||(an==='sim')===!!(f.antecipado&&+f.antecipPct>0))&&true);
+  const T={qtd:0,bruto:0,desc:0,taxa:0,ant:0,liq:0,prof:0,clin:0,pend:0},grupos=new Map();let semRec=0;
+  fichas.forEach(f=>{const c=calcFicha(f);if(docDe(f)==='nenhum')semRec++;
+    (f.itens||[]).forEach((it,i)=>{const x=c.itens[i],k=chave[g](f,it,c);
+      if(!grupos.has(k))grupos.set(k,{k,qtd:0,bruto:0,desc:0,taxa:0,ant:0,liq:0,prof:0,clin:0});const G=grupos.get(k);
+      for(const z of['qtd','bruto','desc','taxa','ant','liq','prof','clin']){G[z]=r2(G[z]+x[z]);T[z]=r2(T[z]+x[z])}
+      if(f.status==='pendente')T.pend=r2(T.pend+x.base)})});
+  const comSaidas=!pf&&!fo&&!rc&&!st&&!tp&&!pa&&!an;
+  const sais=comSaidas?S.saidas.filter(s=>s.data>=de&&s.data<=ate):[];
+  const saiMes=r2(sais.filter(s=>s.competencia!=='info').reduce((a,s)=>a+num(s.valor),0)),saiInfo=r2(sais.filter(s=>s.competencia==='info').reduce((a,s)=>a+num(s.valor),0));
+  const saldo=r2(T.clin-saiMes);
+  const K=[['Recebimentos (bruto)',T.bruto],['Descontos',T.desc],['Taxas da máquina',T.taxa],['Antecipação',T.ant],['Líquido após as taxas',T.liq],['Repasse aos profissionais',T.prof],['Receita da clínica',T.clin],['Saídas do mês',saiMes],['Valor líquido da clínica',saldo,1],['A receber (pendente)',T.pend],['Saídas informativas',saiInfo],['Recebimentos no período',fichas.length,0,1],['Sem documento emitido',semRec,0,1]];
+  $('rKpis').innerHTML=K.map(([t,v,h,n])=>`<div${h?' class="hl"':''}><span class="muted" style="color:inherit">${t}</span><b>${n?v:brl(v)}</b></div>`).join('');
+  const arr=[...grupos.values()].sort((a,b)=>(g==='dia'||g==='mes')?a.k.localeCompare(b.k):(g==='taxa'||g==='parc')?+a.k-+b.k:b.bruto-a.bruto);
+  $('rGrpTitle').textContent='Por '+rotulo[g].toLowerCase()+' — '+titulo;
+  const mx=Math.max(1,...arr.map(a=>a.liq));
+  $('rBars').innerHTML=arr.filter(a=>a.liq>0).slice(0,15).map(a=>`<div class="bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(fmtChave(g,a.k))}</span><div class="t"><span class="p" style="width:${a.prof/mx*100}%"></span><span class="c" style="width:${a.clin/mx*100}%"></span></div><b style="font-variant-numeric:tabular-nums">${brl(a.liq)}</b></div>`).join('')||'<div class="muted">Sem recebimentos neste período.</div>';
+  const cols=[rotulo[g],'Qtd','Bruto','Descontos','Taxa máquina','Antecipação','Líquido','Profissional','Clínica'];
+  $('rHead').innerHTML=cols.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('');
+  const lin=a=>[a.qtd,a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin];
+  $('rBody').innerHTML=arr.map(a=>`<tr><td>${esc(fmtChave(g,a.k))}</td>${lin(a).map((v,i)=>`<td class="n">${i?brl(v):v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="9" class="muted">Nenhum recebimento no período.</td></tr>';
+  $('rFoot').innerHTML=arr.length?`<tr><td><b>Total</b></td>${lin(T).map((v,i)=>`<td class="n"><b>${i?brl(v):v}</b></td>`).join('')}</tr>`:'';
+  const cats=new Map();sais.forEach(s=>{const k=s.categoria||'(sem categoria)';if(!cats.has(k))cats.set(k,{k,n:0,mes:0,info:0});const C=cats.get(k);C.n++;C[s.competencia==='info'?'info':'mes']=r2(C[s.competencia==='info'?'info':'mes']+num(s.valor))});
+  const carr=[...cats.values()].sort((a,b)=>(b.mes+b.info)-(a.mes+a.info));
+  $('rSaiBox').classList.toggle('hide',!comSaidas);
+  $('rSaiBody').innerHTML=carr.map(c=>`<tr><td>${esc(c.k)}</td><td class="n">${c.n}</td><td class="n">${brl(c.mes)}</td><td class="n">${brl(c.info)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nenhuma saída no período.</td></tr>';
+  $('rSaiFoot').innerHTML=carr.length?`<tr><td><b>Total</b></td><td class="n"><b>${sais.length}</b></td><td class="n"><b>${brl(saiMes)}</b></td><td class="n"><b>${brl(saiInfo)}</b></td></tr>`:'';
+  const det=[...fichas.map(f=>({t:'at',o:f})),...sais.map(s=>({t:'sai',o:s}))].sort((a,b)=>String(a.o.data).localeCompare(String(b.o.data)));
+  $('rDetBody').innerHTML=det.map(({t,o})=>{if(t==='at'){const c=calcFicha(o);return`<tr><td>${dataBR(o.data)}</td><td>Recebimento</td><td>${esc(o.cli)}</td><td>${esc(profNome(o.profId))}</td><td>${esc(o.obs||'')}</td><td>${esc(formaTxt(o))}</td><td class="n">${brl(c.base)}</td><td class="n">${brl(r2(c.taxa+c.ant))}</td><td class="n">${brl(c.prof)}</td><td class="n">${brl(c.clin)}</td><td>${esc(docTxt(o))}</td></tr>`}
+    return`<tr><td>${dataBR(o.data)}</td><td>${o.competencia==='info'?'Saída informativa':'Saída'}</td><td>${esc(o.descricao)}</td><td></td><td>${esc(o.categoria)}</td><td>${esc(o.forma)}${o.cartao?' · '+esc(o.cartao):''}</td><td class="n">${brl(o.valor)}</td><td class="n"></td><td class="n"></td><td class="n">${o.competencia==='info'?'—':brl(-num(o.valor))}</td><td></td></tr>`}).join('');
+  R={titulo,g,cols,arr,T,fichas,sais,saldo,saiMes,saiInfo,carr,semRec};
+}
+['rPer','rMes','rAno','rDe','rAte','rGrp','rProf','rTipo','rForma','rParc','rAnt','rStatus','rRec'].forEach(i=>$(i).addEventListener('input',renderRel));
+$('rDet').onclick=()=>{const h=$('rDetBox').classList.toggle('hide');$('rDet').textContent=h?'Mostrar lançamentos':'Ocultar lançamentos'};
+function relLinhas(){
+  const filt=[['rTipo','Forma de pagamento'],['rParc','Parcelas'],['rAnt','Antecipação'],['rProf','Profissional']].filter(([i])=>$(i).value).map(([i,t])=>t+': '+$(i).selectedOptions[0].textContent);
+  const L=[[`Alegra Saúde Infantil - Relatório por ${rotulo[R.g].toLowerCase()} - ${R.titulo}`],[filt.length?'Filtros: '+filt.join(' · '):'Sem filtros'],R.cols];
+  R.arr.forEach(a=>L.push([fmtChave(R.g,a.k),a.qtd,a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin]));
+  L.push(['Total',R.T.qtd,R.T.bruto,R.T.desc,R.T.taxa,R.T.ant,R.T.liq,R.T.prof,R.T.clin]);
+  if(R.sais.length){L.push([]);L.push(['Saídas por categoria','Qtd','Despesas do mês','Informativas']);R.carr.forEach(c=>L.push([c.k,c.n,c.mes,c.info]));}
+  L.push([]);L.push(['Receita da clínica',R.T.clin]);L.push(['Saídas do mês',R.saiMes]);L.push(['Valor líquido da clínica',R.saldo]);L.push(['Saídas informativas',R.saiInfo]);L.push(['Sem documento emitido',R.semRec]);
+  L.push([]);L.push(['Data','Tipo','Paciente / descrição','Responsável','Profissional','Categoria','Forma','Parcelas / cartão','Situação','Bruto','Desconto','Taxa %','Taxa máquina','Antecipação % a.m.','Antecipação','Líquido','% clínica','Profissional','Clínica','Documento','Data do documento','Nota fiscal','Observações']);
+  [...R.fichas.map(f=>({t:'at',o:f})),...R.sais.map(s=>({t:'sai',o:s}))].sort((a,b)=>String(a.o.data).localeCompare(String(b.o.data))).forEach(({t,o})=>{
+    if(t==='at'){const c=calcFicha(o);L.push([dataBR(o.data),'Recebimento',o.cli,o.resp||'',profNome(o.profId),'',o.forma,(+o.parcelas||1)+'x',o.status||'pago',c.bruto,c.desc,pctTxt(c.taxaPct),c.taxa,c.antPct?pctTxt(c.antPct):'',c.ant,c.liq,pctTxt(c.pct),c.prof,c.clin,DOC[docDe(o)],dataBR(o.reciboData),'',o.obs||''])}
+    else L.push([dataBR(o.data),o.competencia==='info'?'Saída informativa':'Saída',o.descricao,o.fornecedor||'','',o.categoria||'',o.forma||'',o.cartao||'',o.status||'pago',num(o.valor),0,'',0,'',0,num(o.valor),'',0,o.competencia==='info'?0:-num(o.valor),'','',o.nfUrl||'',o.obs||''])});
+  return L;
+}
+const csvCel=v=>{v=typeof v==='number'?v.toFixed(2).replace('.',','):String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+$('rCsv').onclick=async()=>{const t=relLinhas().map(r=>r.map(csvCel).join(';')).join('\n');
+  try{await navigator.clipboard.writeText(t);$('rMsg').textContent='Copiado. Cole numa planilha.';$('rCsvBox').classList.add('hide')}
+  catch(e){$('rCsvBox').value=t;$('rCsvBox').classList.remove('hide');$('rCsvBox').select();$('rMsg').textContent='Selecione o texto abaixo e copie.'}};
+$('rDrive').onclick=async()=>{
+  if(!ONLINE){$('rMsg').textContent='Disponível na versão oficial (planilha Google).';return}
+  $('rDrive').disabled=true;$('rMsg').textContent='Gerando planilha…';
+  try{const url=await gs('exportarRelatorio',`Relatório Alegra - ${rotulo[R.g]} - ${R.titulo.replace(/\//g,'-')}`,relLinhas());
+    $('rMsg').innerHTML='Planilha criada na pasta "Relatórios Alegra". '+(httpsUrl(url)?`<a href="${esc(url)}" target="_blank" rel="noopener">Abrir</a>`:'')}
+  catch(e){$('rMsg').textContent='Erro: '+erroTxt(e)}finally{$('rDrive').disabled=false}
+};
+
+/* ================= PDF auditável ================= */
+// tabela para o PDF: números viram R$, exceto colunas de texto
+const n2=v=>(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function pdfTab(head,rows,foot,nums,semRS){const n=new Set(nums||[]);
+  const cel=(v,i,t)=>`<${t}${n.has(i)?' class="n"':''}>${typeof v==='number'?(semRS?n2(v):brl(v)):esc(v??'')}</${t}>`;
+  return`<table><thead><tr>${head.map((h,i)=>cel(String(h),i,'th')).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>cel(v,i,'td')).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map((v,i)=>cel(v,i,'td')).join('')}</tr></tfoot>`:''}</table>`}
+function profBloco(pid,data){const p=prof(pid);if(!p)return'';const pi=pctInfo(pid,data||hoje());
+  return`<h3>Profissional</h3>${pdfTab(['Nome','Profissão','Registro profissional','CPF','Especialidade','% da clínica vigente','Direito à antecipação'],[[p.nome,p.profissao||'—',p.registro||'—',p.cpf||'—',p.esp||'—',pctTxt(pi.pct)+' desde '+desdeTxt(pi.desde),temDireito(pid,data||hoje())?'Sim':'Não']])}`}
+// livro-caixa detalhado: colunas zeradas no período inteiro ficam de fora para caber na folha
+function lcTabela(ls,tot){
+  const cs=ls.map(l=>calcFicha(l)),temDesc=cs.some(c=>c.desc),temAnt=cs.some(c=>c.ant);
+  const head=['N.º','Data','Paciente (responsável)','Forma','Documento','Bruto'],num=[5];
+  if(temDesc){head.push('Desconto')}head.push('Taxa');if(temAnt)head.push('Antecip.');head.push('Líquido','% clín.','Profissional','Clínica','Observações');
+  const k=head.length;for(let i=5;i<k-1;i++)num.push(i);
+  const rows=ls.map((l,i)=>{const c=cs[i],r=[String(i+1),dataBR(l.data),(l.cli||'')+(l.resp?' ('+l.resp+')':''),formaTxt(l),docTxt(l),c.bruto];
+    if(temDesc)r.push(c.desc);r.push(c.taxa);if(temAnt)r.push(c.ant);r.push(c.liq,pctTxt(c.pct),c.prof,c.clin,l.obs||'');return r});
+  const f=['','Total','','','',tot.bruto];if(temDesc)f.push(tot.desc);f.push(tot.taxa);if(temAnt)f.push(tot.ant);f.push(tot.liq,'',tot.prof,tot.clin,'');
+  return'<p class="muted">Valores em R$.</p>'+pdfTab(head,rows,f,num,true);
+}
+function pdfRelatorio(){
+  renderRel();const r=R,pid=ehConf()?usuario.profId:$('rProf').value;
+  const filt=[['rTipo','Forma de pagamento'],['rParc','Parcelas'],['rAnt','Antecipação'],['rStatus','Situação'],['rRec','Documento']].filter(([i])=>$(i).value).map(([i,t])=>t+': '+$(i).selectedOptions[0].textContent);
+  let h=`<p><b>Período:</b> ${esc(r.titulo)} · <b>Agrupado por:</b> ${esc(rotulo[r.g])}${pid?' · <b>Profissional:</b> '+esc(pid==='_clinica'?nomeClinica()+' (clínica)':profNome(pid)):''}${filt.length?' · '+esc(filt.join(' · ')):''}</p>`;
+  if(pid&&pid!=='_clinica')h+=profBloco(pid);
+  const res=[['Recebimentos (bruto)',r.T.bruto],['Descontos',r.T.desc],['Taxas das máquinas',r.T.taxa],['Antecipação',r.T.ant],['Líquido após as taxas',r.T.liq],['Parte dos profissionais',r.T.prof],['Parte da clínica',r.T.clin]];
+  if(r.sais.length||(!pid&&!ehConf()))res.push(['Saídas do mês',r.saiMes],['Valor líquido da clínica',r.saldo],['Saídas informativas (contador)',r.saiInfo]);
+  res.push(['A receber (pendente)',r.T.pend],['Recebimentos sem documento emitido',String(r.semRec)]);
+  h+='<h3>Resumo</h3>'+pdfTab(['Item','Valor'],res,null,[1]);
+  h+=`<h3>Por ${esc(rotulo[r.g].toLowerCase())}</h3>`+pdfTab(r.cols,r.arr.map(a=>[fmtChave(r.g,a.k),String(a.qtd),a.bruto,a.desc,a.taxa,a.ant,a.liq,a.prof,a.clin]),r.arr.length?['Total',String(r.T.qtd),r.T.bruto,r.T.desc,r.T.taxa,r.T.ant,r.T.liq,r.T.prof,r.T.clin]:null,[1,2,3,4,5,6,7,8]);
+  if(r.sais.length)h+='<h3>Saídas por categoria</h3>'+pdfTab(['Categoria','Qtd','Despesas do mês','Informativas'],r.carr.map(c=>[c.k,String(c.n),c.mes,c.info]),['Total',String(r.sais.length),r.saiMes,r.saiInfo],[1,2,3]);
+  const ls=[...r.fichas].sort((a,b)=>String(a.data).localeCompare(String(b.data))||(a.criadoEm||0)-(b.criadoEm||0));
+  h+=`<h3>Livro-caixa — recebimentos (${ls.length})</h3>`+lcTabela(ls,r.T);
+  if(r.sais.length){const ss=[...r.sais].sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+    h+=`<h3>Livro-caixa — saídas (${ss.length})</h3>`+pdfTab(['N.º','Data','Descrição','Fornecedor','Categoria','Pago com','Tipo','Valor','Nota fiscal','Observações'],ss.map((o,i)=>[String(i+1),dataBR(o.data),o.descricao||'',o.fornecedor||'',o.categoria||'',(o.forma||'')+(o.cartao?' · '+o.cartao:''),o.competencia==='info'?'Informativa':'Do mês',num(o.valor),o.nfUrl?'Anexada':'—',o.obs||'']),['','Total','','','','','',r2(r.saiMes+r.saiInfo),'',''],[7],true)}
+  const quem=ehConf()?'Relatório de conferência — '+profNome(usuario.profId):pid&&pid!=='_clinica'?'Relatório do profissional — '+profNome(pid):'Relatório financeiro';
+  return{titulo:quem+' — '+r.titulo,corpo:h};
+}
+function pdfFechamento(f){
+  const ls=(f.ids||[]).map(i=>S.lancamentos.find(l=>l.id===i)).filter(Boolean).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+  let h=profBloco(f.profId,f.fim);
+  h+='<h3>Fechamento</h3>'+pdfTab(['Número','Período','Fechado em','Fechado por','Recebimentos'],[[String(f.numero),dataBR(f.inicio)+' a '+dataBR(f.fim),dataBR(f.fechadoData),f.fechadoPor||'—',String(f.qtd)]]);
+  h+='<h3>Resumo do acerto</h3>'+pdfTab(['Item','Valor'],[['Total recebido (bruto)',num(f.bruto)],['Descontos',num(f.desconto)],['Taxas das máquinas',num(f.taxa)],['Antecipação',num(f.antecipacao)],['Líquido',num(f.liquido)],['Fica com o profissional',num(f.valorProf)],['Valor a pagar à clínica',num(f.valorClinica)]],null,[1]);
+  h+=`<h3>Recebimentos do período (${ls.length})</h3>`+lcTabela(ls,{bruto:num(f.bruto),desc:num(f.desconto),taxa:num(f.taxa),ant:num(f.antecipacao),liq:num(f.liquido),prof:num(f.valorProf),clin:num(f.valorClinica)});
+  h+=`<p><b>Acerto:</b> ${f.acertoPago?'pago em '+esc(dataBR(f.acertoData))+' ('+esc(f.acertoForma||'')+')':'pendente'} · <b>Valor:</b> ${brl(f.valorClinica)}</p>`+(f.obs?`<p><b>Observações:</b> ${esc(f.obs)}</p>`:'');
+  h+=`<table class="ass" style="margin-top:50px;border:0"><tr><td>${esc(f.profNome||profNome(f.profId))}<br>Profissional</td><td style="border:0;width:10%"></td><td>${esc(nomeClinica())}<br>Clínica</td></tr></table>`;
+  return{titulo:`Fechamento de caixa nº ${f.numero} — ${f.profNome||profNome(f.profId)} — ${dataBR(f.inicio)} a ${dataBR(f.fim)}`,corpo:h};
+}
+function pdfHistorico(){
+  const ls=renderHist(),pf=$('fxHProf').value;let tb=0,tt=0,tp=0,tc=0;
+  const rows=ls.map(f=>{tb+=num(f.bruto);tt+=num(f.taxa)+num(f.antecipacao);tp+=num(f.valorProf);tc+=num(f.valorClinica);return[String(f.numero),f.profNome||profNome(f.profId),dataBR(f.inicio)+' a '+dataBR(f.fim),dataBR(f.fechadoData),f.fechadoPor||'',String(f.qtd),num(f.bruto),r2(num(f.taxa)+num(f.antecipacao)),num(f.valorProf),num(f.valorClinica),f.acertoPago?'Pago '+dataBR(f.acertoData):'Pendente']});
+  let h=(pf?profBloco(pf):'')+`<p><b>Ano:</b> ${esc($('fxHAno').value||'todos')}${$('fxHAc').value?' · '+esc($('fxHAc').selectedOptions[0].textContent):''}</p>`;
+  h+=pdfTab(['Nº','Profissional','Período','Fechado em','Por','Receb.','Bruto','Taxas + antec.','Profissional','Clínica','Acerto'],rows,['','Total','','','','',r2(tb),r2(tt),r2(tp),r2(tc),''],[5,6,7,8,9]);
+  return{titulo:'Histórico de fechamentos de caixa'+(pf?' — '+profNome(pf):''),corpo:h};
+}
+async function gerarPdfUI(doc,msgEl,btn){
+  if(!ONLINE){const c=clinica(),end=[c.endereco,c.bairro,[c.cidade,c.uf].filter(Boolean).join('/'),c.cep&&'CEP '+c.cep].filter(Boolean).join(' · ');
+    $('pdfPrevPg').innerHTML=`<div class="cab"><h1>${esc(c.nome||'Clínica')}</h1>${c.razao||c.cnpj?`<div>${esc([c.razao,c.cnpj&&'CNPJ '+c.cnpj].filter(Boolean).join(' · '))}</div>`:''}${end?`<div>${esc(end)}</div>`:''}${c.telefone?`<div>${esc(c.telefone)}</div>`:''}</div><h2>${esc(doc.titulo)}</h2>${doc.corpo}<div class="rod">Prévia da demonstração. Na versão oficial, o PDF é gerado no servidor, salvo na pasta "PDFs Alegra" do Drive e recebe um código de verificação registrado na planilha.</div>`;
+    $('pdfPrev').classList.remove('hide');msgEl.textContent='Prévia aberta.';return}
+  btn.disabled=true;msgEl.textContent='Gerando PDF…';
+  try{const r=await gs('gerarPdf',doc.titulo,doc.corpo);
+    msgEl.innerHTML=`PDF gerado · código <b>${esc(r.codigo)}</b>${httpsUrl(r.url)?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir PDF</a>`:''}`;
+    try{const bin=atob(r.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+      const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=r.nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){}
+  }catch(e){msgEl.textContent='Erro: '+erroTxt(e)}finally{btn.disabled=false}
+}
+$('pdfPrevX').onclick=()=>$('pdfPrev').classList.add('hide');
+$('rPdf').onclick=()=>gerarPdfUI(pdfRelatorio(),$('rMsg'),$('rPdf'));
+$('fxHPdf').onclick=()=>gerarPdfUI(pdfHistorico(),$('fxHMsg'),$('fxHPdf'));
+
+/* ================= cadastros ================= */
+const edit={};
+function cadastro(formId,col,campos,montar){
+  const f=$(formId),cancel=f.querySelector('[data-cancel]'),btn=f.querySelector('.pri'),txt=btn.textContent;
+  const reset=()=>{f.reset();edit[col]=null;cancel.classList.add('hide');btn.textContent=txt};
+  cancel.onclick=reset;
+  f.addEventListener('submit',async e=>{e.preventDefault();const o=montar();if(!o)return;o.id=edit[col]||uid();btn.disabled=true;await salvar(col,o);btn.disabled=false;reset()});
+  return{carregar:x=>{edit[col]=x.id;campos(x);cancel.classList.remove('hide');btn.textContent='Salvar alterações';f.scrollIntoView({behavior:'smooth',block:'center'})}};
+}
+const cpfMask=v=>{v=v.replace(/\D/g,'').slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2')};
+const cpfOk=v=>{const d=v.replace(/\D/g,'');if(d.length!==11||/^(\d)\1+$/.test(d))return false;const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=s*10%11;return r===10?0:r};return dv(9)===+d[9]&&dv(10)===+d[10]};
+const pctOk=v=>v>=0&&v<=100;
+$('pCpf').addEventListener('input',()=>{$('pCpf').value=cpfMask($('pCpf').value)});
+// profissão e conselho de classe: ao escolher a profissão, sugere o conselho (pode ser trocado)
+const CONSELHO_DE={'Cirurgião(ã)-dentista':'CRO','Médico(a)':'CRM','Enfermeiro(a)':'COREN','Técnico(a) de enfermagem':'COREN','Psicólogo(a)':'CRP','Fonoaudiólogo(a)':'CRFa','Fisioterapeuta':'CREFITO','Terapeuta ocupacional':'CREFITO','Nutricionista':'CRN','Farmacêutico(a)':'CRF','Biomédico(a)':'CRBM','Assistente social':'CRESS','Profissional de educação física':'CREF','Doula':'','Consultor(a) de amamentação':'','Acompanhante terapêutico(a) / ABA':''};
+function profVis(){$('pProfOutroL').classList.toggle('hide',$('pProf').value!=='Outra profissão')}
+function consVis(){$('pConsOutroL').classList.toggle('hide',$('pCons').value!=='outro')}
+$('pProf').addEventListener('change',()=>{const c=CONSELHO_DE[$('pProf').value];$('pCons').value=c!==undefined?c:'';consVis();profVis()});
+$('pCons').addEventListener('change',consVis);
+function lerReg(){const prof=$('pProf').value==='Outra profissão'?($('pProfOutro').value.trim()||'Outra profissão'):$('pProf').value,c=$('pCons').value,cons=c==='outro'?$('pConsOutro').value.trim().toUpperCase():c,num=$('pRegNum').value.trim(),uf=$('pRegUf').value;
+  return{profissao:prof,conselho:cons,regNum:num,regUf:uf,registro:cons&&num?`${cons}${uf?'-'+uf:''} ${num}`:cons?`${cons}${uf?'-'+uf:''} (nº a informar)`:''}}
+function carregarReg(x){const prof=x.profissao||'Cirurgião(ã)-dentista',lista=[...$('pProf').options].some(o=>o.value===prof);$('pProf').value=lista?prof:'Outra profissão';$('pProfOutro').value=lista?'':prof;profVis();
+  const c=x.conselho!=null&&x.conselho!==''?x.conselho:(x.profissao?'':CONSELHO_DE[prof]||'');const conhecido=[...$('pCons').options].some(o=>o.value===c&&c!=='outro');
+  $('pCons').value=conhecido?c:'outro';$('pConsOutro').value=conhecido?'':c;$('pRegNum').value=x.regNum||'';$('pRegUf').value=x.regUf||'';consVis()}
+document.getElementById('fProf').addEventListener('reset',()=>setTimeout(()=>{$('pCons').value='CRO';$('pRegUf').value='RO';consVis();profVis()},0));
+const cnpjMask=v=>{v=v.replace(/\D/g,'').slice(0,14);return v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
+$('cfCnpj').addEventListener('input',()=>{$('cfCnpj').value=cnpjMask($('cfCnpj').value)});
+const CFG=[['cfNome','nome'],['cfRazao','razao'],['cfCnpj','cnpj'],['cfIm','im'],['cfEnd','endereco'],['cfBairro','bairro'],['cfCidade','cidade'],['cfUf','uf'],['cfCep','cep'],['cfTel','telefone'],['cfEmail','email'],['cfSite','site'],['cfResp','responsavel'],['cfReg','registro']];
+function carregarCfg(){if($('fCfg').contains(document.activeElement))return;const c=clinica();CFG.forEach(([i,k])=>{$(i).value=c[k]||'';$(i).readOnly=!ehAdm()})}
+$('fCfg').addEventListener('submit',async e=>{e.preventDefault();if(!ehAdm())return;const o={id:'clinica'};CFG.forEach(([i,k])=>o[k]=$(i).value.trim());o.uf=o.uf.toUpperCase();
+  if(o.cnpj&&o.cnpj.replace(/\D/g,'').length!==14){$('cfMsg').textContent='CNPJ incompleto.';return}
+  if(await salvar('config',o)){$('cfMsg').textContent='Dados da clínica salvos.';preencherSelects()}});
+function tParcVis(){$('tParcL').classList.toggle('hide',!ehCredito($('tNome').value))}
+$('tNome').addEventListener('change',tParcVis);
+const C={
+  profissionais:cadastro('fProf','profissionais',x=>{$('pNome').value=x.nome;$('pEsp').value=x.esp||'';$('pCpf').value=x.cpf||'';carregarReg(x);$('pCont').value=x.contato||'';$('pPct').value=numTxt(pctInfo(x.id,hoje()).pct)||'0';$('pDesde').value=hoje();$('pPer').value=x.periodicidade||'';$('pAnt').value=temDireito(x.id,hoje())?'sim':'nao';$('pAntDesde').value=hoje()},
+    ()=>{const pct=num($('pPct').value);if(!pctOk(pct))return null;const desde=$('pDesde').value||hoje();
+      const ant=edit.profissionais?prof(edit.profissionais):null;let hist=ant?pctHist(ant).map(h=>({...h})):[];
+      const v=ant?vigente(hist,desde):null;
+      if(!ant||!v||+v.pct!==pct||v.desde===desde){hist=hist.filter(h=>(h.desde||'')!==desde);hist.push({desde:ant?desde:'',pct,por:usuario?usuario.nome:'',em:Date.now()})}
+      hist.sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
+      const adesde=$('pAntDesde').value||hoje(),aval=$('pAnt').value;let ah=ant?antecipaHist(ant).map(h=>({...h})):[];const av=ant?vigente(ah,adesde):null;
+      if(!ant||!av||av.valor!==aval||av.desde===adesde){ah=ah.filter(h=>(h.desde||'')!==adesde);ah.push({desde:ant?adesde:'',valor:aval,por:usuario?usuario.nome:'',em:Date.now()})}
+      ah.sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
+      return{nome:$('pNome').value.trim(),esp:$('pEsp').value.trim(),cpf:$('pCpf').value.trim(),...lerReg(),contato:$('pCont').value.trim(),pct:+vigente(hist,hoje()).pct,pctHist:hist,periodicidade:$('pPer').value,antecipa:vigente(ah,hoje()).valor,antecipaHist:ah}}),
+  taxas:cadastro('fTaxa','taxas',x=>{$('tMaq').value=x.profId||'';$('tNome').value=x.nome;$('tParc').value=+x.parcelas>1?String(x.parcelas):'';tParcVis();$('tTx').value=numTxt(x.pct)||'0';$('tDesde').value=x.desde||''},
+    ()=>{const profId=$('tMaq').value,nome=$('tNome').value,parcelas=ehCredito(nome)?+$('tParc').value||0:0,pct=num($('tTx').value),desde=$('tDesde').value;if(!pctOk(pct))return null;
+      // mesma forma, parcelas e data = corrige; data nova = nova taxa no histórico
+      const ex=taxasDa(profId,nome).find(t=>(parcelas>1?+t.parcelas===parcelas:!(+t.parcelas>1))&&(t.desde||'')===desde);edit.taxas=ex?ex.id:null;
+      return{profId,maquina:maqNome(profId),nome,parcelas,pct,desde}})
+};
+const ehAdm=()=>!!(usuario&&(usuario.perfil?usuario.perfil==='admin':usuario.admin));
+const acoes=(col,id)=>(col==='profissionais'||col==='taxas')&&!ehAdm()?'':`<div class="row"><button class="sm" data-ed="${col}" data-id="${esc(id)}">Editar</button><button class="sm del" data-rm="${col}" data-id="${esc(id)}">Excluir</button></div>`;
+function renderCad(){
+  carregarCfg();
+  const q=norm($('cBusca').value),mes=$('cMes').value,pacs=new Map();
+  [...S.lancamentos].sort((a,b)=>String(a.data).localeCompare(String(b.data))).forEach(l=>{if(!l.cli||(mes&&!String(l.data).startsWith(mes)))return;const k=norm(l.cli);
+    const x=pacs.get(k)||{nome:l.cli,resp:new Set(),n:0,v:0,ult:''};x.nome=l.cli;if(l.resp)x.resp.add(l.resp);x.n++;x.v=r2(x.v+calcFicha(l).base);if(l.data>x.ult)x.ult=l.data;pacs.set(k,x)});
+  const lista=[...pacs.values()].filter(x=>!q||norm(x.nome+' '+[...x.resp].join(' ')).includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  $('cAtTh').textContent=mes?'Recebimentos no mês':'Recebimentos';
+  $('cResumo').textContent=`${lista.length} paciente(s)`+(mes?' atendido(s) no mês':'');
+  $('tCli').innerHTML=lista.map(x=>`<tr><td>${esc(x.nome)}</td><td>${[...x.resp].map(esc).join('<br>')}</td><td class="n">${x.n} · ${brl(x.v)}<div class="muted">último ${dataBR(x.ult)}</div></td><td><button class="sm" data-fichas="${esc(x.nome)}">Ver recebimentos</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nenhum paciente encontrado.</td></tr>';
+  $('tProf').innerHTML=[...S.profissionais].sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>`<tr><td>${esc(p.nome)}${p.profissao||p.registro||p.cpf?`<div class="muted">${esc([p.profissao,p.registro,p.cpf&&'CPF '+p.cpf].filter(Boolean).join(' · '))}</div>`:''}</td><td>${esc(p.esp)}</td><td>${esc(p.contato)}</td><td class="n">${pctTxt(pctInfo(p.id,hoje()).pct)}<div class="muted">${pctHist(p).length>1?'Histórico: '+pctHist(p).map(h=>`${pctTxt(h.pct)} desde ${desdeTxt(h.desde)}`).join(' → ')+'<br>':''}${taxasDa(p.id,'Cartão de crédito').length+taxasDa(p.id,'Cartão de débito').length?'máquina cadastrada':'máquina sem taxas'}${temDireito(p.id,hoje())?' · com direito à antecipação'+(taxaAntecip(p.id,hoje())?' ('+pctTxt(taxaAntecip(p.id,hoje()))+' a.m.)':' (sem taxa cadastrada)'):' · sem direito à antecipação'}${antecipaHist(p).length>1?'<br>Antecipação: '+antecipaHist(p).map(h=>`${h.valor==='sim'?'com direito':'sem direito'} desde ${desdeTxt(h.desde)}${h.desde>hoje()?' (agendado)':''}`).join(' → '):''}</div></td><td><div class="row"><button class="sm" data-maq="${esc(p.id)}">Taxas da máquina</button>${acoes('profissionais',p.id)}</div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Cadastre o primeiro profissional.</td></tr>';
+  if(document.activeElement!==$('tAntPct')&&document.activeElement!==$('tAntDesde'))carregarAntecip();
+  const maq=$('tMaq').value,linhasTx=[{n:'Pix',p:0},{n:'Transferência',p:0},{n:'Cartão de débito',p:0},...Array.from({length:12},(_,i)=>({n:'Cartão de crédito',p:i+1}))];
+  const h=hoje();
+  $('tTaxa').innerHTML=linhasTx.map(({n,p})=>{const lista=taxasDa(maq,n).filter(x=>p>1?+x.parcelas===p:!(+x.parcelas>1)).sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||''))),t=vigente(lista,h);
+    const mdr=ehCredito(n)?taxaDe(n,p,maq,h):(t?+t.pct:0),ap=ehCredito(n)&&temDireito(maq,h)?taxaAntecip(maq,h):0,custo=100-(100-mdr)*fatorAntecip(ap,p);
+    const hist=lista.length>1||(t&&t.desde)?`<div class="muted">${lista.map(x=>`${x===t?'<b>':''}${pctTxt(x.pct)} desde ${desdeTxt(x.desde)}${x===t?'</b>':''}${x.desde>h?' (agendada)':''}`).join(' → ')}</div>`:'';
+    return`<tr><td>${esc(n)}</td><td>${p?p+'x':'—'}</td><td class="n">${t?pctTxt(t.pct):`<span class="muted">${p>1?'usa a de 1x':ehCartao(n)?'não cadastrada':'sem taxa (0%)'}</span>`}${hist}</td><td class="n">${pctTxt(r2(mdr))}${ap?`<div class="muted">antecipado: ${pctTxt(r2(custo))}</div>`:''}</td><td>${ehAdm()?`<div class="row"><button class="sm" data-taxa="${esc(n)}" data-p="${p}">${t?'Alterar taxa':'Definir taxa'}</button>${t?`<button class="sm del" data-rm="taxas" data-id="${esc(t.id)}">Excluir</button>`:''}</div>`:''}</td></tr>`}).join('');
+}
+['cBusca','cMes'].forEach(i=>$(i).addEventListener('input',renderCad));
+$('tMaq').addEventListener('change',()=>{edit.taxas=null;renderCad();carregarAntecip()});
+function carregarAntecip(){const id=$('tMaq').value,c=antecipCfg(id,hoje()),l=antecipLista(id).sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
+  $('tAntPct').value=c&&+c.pct?numTxt(c.pct):'';$('tAntDesde').value=hoje();$('tAntMsg').textContent='';
+  $('tAntHist').innerHTML=l.length?'Histórico: '+l.map(x=>`${x===c?'<b>':''}${+x.pct?pctTxt(x.pct)+' a.m.':'sem antecipação'} desde ${desdeTxt(x.desde)}${x===c?'</b>':''}`).join(' → '):'';
+  $('tAntDir').textContent=!id?'A máquina da clínica pode antecipar quando o lançamento for marcado como antecipado.':temDireito(id,hoje())?'Este profissional TEM direito à antecipação: ela é descontada quando o lançamento for marcado como antecipado.':'Este profissional NÃO tem direito à antecipação (definido no cadastro do profissional): a taxa abaixo não entra no cálculo da clínica.'}
+$('tAntSave').onclick=async()=>{
+  const profId=$('tMaq').value,pct=num($('tAntPct').value),desde=$('tAntDesde').value||hoje();
+  if($('tAntPct').value.trim()&&!(pct>0&&pct<20)){$('tAntMsg').textContent='Informe a taxa ao mês (ex.: 2,09).';return}
+  const c=antecipLista(profId).find(x=>(x.desde||'')===desde);
+  await salvar('taxas',{id:c?c.id:uid(),profId,maquina:maqNome(profId),nome:'Antecipação',parcelas:0,pct,desde});
+  $('tAntMsg').textContent=`Antecipação de ${pctTxt(pct)} a.m. salva, válida desde ${dataBR(desde)}.`;carregarAntecip();
+};
+$('v-cadastros').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.maq){$('tMaq').value=b.dataset.maq;edit.taxas=null;renderCad();$('tMaq').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.taxa){$('tNome').value=b.dataset.taxa;$('tParc').value=+b.dataset.p>1?b.dataset.p:'';tParcVis();edit.taxas=null;$('tDesde').value=hoje();
+    {const ti=taxasDa($('tMaq').value,b.dataset.taxa).filter(x=>+b.dataset.p>1?+x.parcelas===+b.dataset.p:!(+x.parcelas>1)),v=vigente(ti,hoje());$('tTx').value=v?numTxt(v.pct)||'0':''}$('fTaxa').scrollIntoView({behavior:'smooth',block:'center'});$('tTx').focus();return}
+  if(b.dataset.fichas){$('mBusca').value=b.dataset.fichas;$('mMes').value=$('cMes').value;$('mTipo').value='at';$('mProf').value='';$('mRec').value='';location.hash='movimento';return}
+  if(b.dataset.ed){const x=S[b.dataset.ed].find(y=>y.id===b.dataset.id);if(x)C[b.dataset.ed].carregar(x)}
+  if(b.dataset.rm){const col=b.dataset.rm,x=S[col].find(y=>y.id===b.dataset.id);if(!x)return;
+    let aviso=`Excluir "${x.nome||x.proc}"?`;
+    if(col==='profissionais'){const n=S.lancamentos.filter(l=>l.profId===x.id).length;if(n)aviso+=` Há ${n} recebimento(s) desse profissional; elas continuam nos relatórios.`}
+    if(await confirmar(aviso))remover(col,x.id)}
+});
+
+/* ================= dados ================= */
+function pacote(){const o={app:'ClinicaFinanceiro',versao:2,salvoEm:new Date().toISOString()};COLS.forEach(c=>o[c]=S[c]);return o}
+function renderDados(){
+  $('dOnde').innerHTML=ONLINE?`Tudo fica na planilha Google da clínica${httpsUrl(planilhaUrl)?` (<a href="${esc(planilhaUrl)}" target="_blank" rel="noopener">abrir planilha</a>)`:''}. As notas fiscais ficam na pasta "Notas fiscais Alegra", ao lado da planilha.`
+    :'Esta é a versão de demonstração: os dados ficam só neste navegador. A versão oficial guarda tudo na planilha Google da clínica.';
+  $('dBackup').classList.toggle('hide',!ONLINE||!(usuario&&usuario.admin));$('dReload').classList.toggle('hide',!ONLINE);
+}
+$('dReload').onclick=()=>carregar();
+$('dBackup').onclick=async()=>{$('dBackup').disabled=true;$('dMsg').textContent='Salvando backup…';
+  try{const r=await gs('criarBackup');$('dMsg').innerHTML=`Backup salvo na pasta "Backups Alegra": ${esc(r.nome)} `+(httpsUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">ver</a>`:'')}
+  catch(e){$('dMsg').textContent='Erro: '+erroTxt(e)}finally{$('dBackup').disabled=false}};
+$('dCopy').onclick=async()=>{const t=JSON.stringify(pacote());try{await navigator.clipboard.writeText(t);$('dMsg2').textContent='Dados copiados.'}catch(e){$('dCopyBox').value=t;$('dCopyBox').classList.remove('hide');$('dCopyBox').select();$('dMsg2').textContent='Selecione o texto e copie.'}};
+
+/* ================= início ================= */
+function renderTudo(){
+  preencherSelects();renderCad();renderDados();preview();
+  if(!$('v-movimento').classList.contains('hide'))renderMov();
+  if(!$('v-relatorios').classList.contains('hide'))renderRel();
+  if(!$('v-fechamento').classList.contains('hide'))renderFech();
+}
+const h=hoje();
+$('mMes').value=h.slice(0,7);$('fxFim').value=h;$('fxHAno').value=h.slice(0,4);$('rMes').value=h.slice(0,7);$('rAno').value=h.slice(0,4);$('rDe').value=h.slice(0,8)+'01';$('rAte').value=h;
+limparFicha();limparSaida();rota();
+
+/* ================= login ================= */
+function mostrarLogin(msg){
+  usuario=null;document.body.classList.add('travado');$('login').classList.remove('hide');$('quem').classList.add('hide');
+  $('lgMsg').textContent=msg||'';$('lgPass').value='';$('lgDemo').classList.toggle('hide',ONLINE);
+  setTimeout(()=>{try{($('lgUser').value?$('lgPass'):$('lgUser')).focus()}catch(e){}},50);
+}
+function entrar(u){
+  if(!u.perfil)u.perfil=u.admin?'admin':'gerencia';u.admin=u.perfil==='admin';
+  usuario=u;$('login').classList.add('hide');document.body.classList.remove('travado');document.body.classList.toggle('conf',ehConf());
+  $('quemNome').textContent=u.nome+' · '+(PERFIL_NOME[u.perfil]||'');$('quem').classList.remove('hide');$('rProf').disabled=ehConf();rota();
+  $('dBackup').classList.toggle('hide',!ONLINE||!u.admin);
+  document.querySelectorAll('.soAdm').forEach(e=>e.classList.toggle('hide',!u.admin));document.querySelectorAll('.soAdmMsg').forEach(e=>e.classList.toggle('hide',!!u.admin));
+  carregar();
+}
+function sair(msg){
+  if(ONLINE&&token)servidor('sair',[]).catch(()=>{});
+  token='';gravarToken('');COLS.forEach(c=>S[c]=[]);planilhaUrl='';
+  limparFicha();limparSaida();renderTudo();mostrarLogin(msg);setStatus('','Desconectado');
+}
+$('sair').onclick=()=>sair('Você saiu do sistema.');
+$('fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();const u=$('lgUser').value.trim(),pw=$('lgPass').value;
+  if(!ONLINE){const pf=$('lgPerfil').value;entrar({nome:u||'Demonstração',perfil:pf,admin:pf==='admin',profId:''});return}
+  $('lgBtn').disabled=true;$('lgMsg').textContent='Conferindo…';
+  try{const r=await servidor('login',[u,pw]);token=r.token;gravarToken(token,$('lgLembrar').checked);$('lgPass').value='';entrar(r)}
+  catch(err){$('lgMsg').textContent=erroTxt(err);$('lgPass').value='';$('lgPass').focus()}
+  finally{$('lgBtn').disabled=false}
+});
+(async()=>{
+  if(!ONLINE){mostrarLogin();return}
+  token=lerToken();
+  if(!token){mostrarLogin();return}
+  $('lgMsg').textContent='Reconectando…';
+  try{const u=await servidor('eu',[]);entrar(u)}catch(e){token='';gravarToken('');mostrarLogin(/SESSAO_EXPIRADA/.test(erroTxt(e))?'Sua sessão expirou. Entre de novo.':erroTxt(e))}
+})();
+}
+</script>
+</body>
+</html>
