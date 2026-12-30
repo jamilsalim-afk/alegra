@@ -52,6 +52,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px
 .logo{font-family:Quicksand,sans-serif;font-weight:700;font-size:clamp(40px,8vw,60px);line-height:.9;letter-spacing:-1px}
 .logo b:nth-child(1),.logo b:nth-child(6){color:var(--pink)}.logo b:nth-child(2),.logo b:nth-child(5){color:var(--teal)}.logo b:nth-child(3),.logo b:nth-child(4){color:var(--purple)}
 .sub{color:var(--teal);font-weight:700;letter-spacing:.12em;font-size:13px;margin-top:12px}
+.exAno{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-weight:700;color:var(--purple)}.exAno select{width:auto;padding:4px 8px;font-weight:700}
 #status{font-size:13px;display:flex;align-items:center;gap:6px}
 #status i{width:9px;height:9px;border-radius:50%;background:#999;display:inline-block}
 #status.ok i{background:var(--teal)}#status.local i{background:#e0a100}#status.err i{background:var(--red)}
@@ -67,7 +68,7 @@ section.view>h2{font-size:28px;margin-bottom:16px}
   <div><h1 class="logo" aria-label="Alegra"><b>a</b><b>l</b><b>e</b><b>g</b><b>r</b><b>a</b></h1><div class="sub">SAÚDE INFANTIL · CONTROLE FINANCEIRO</div></div>
   <div style="display:grid;gap:6px;justify-items:end">
     <div id="status"><i></i><span>Carregando dados…</span></div>
-    <div id="quem" class="row hide" style="font-size:14px"><span id="quemNome"></span><button id="sair" class="sm" type="button">Sair</button></div>
+    <div id="quem" class="row hide" style="font-size:14px"><label class="exAno">Ano<select id="exAno" title="Ano de trabalho: as telas mostram só este ano"></select></label><span id="quemNome"></span><button id="sair" class="sm" type="button">Sair</button></div>
   </div>
 </div></header>
 <style>
@@ -196,7 +197,7 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
 <section class="view hide" id="v-movimento">
   <h2>Movimento</h2>
   <div class="grid" style="margin-bottom:12px">
-    <label>Mês<input type="month" id="mMes"></label>
+    <label>Mês<select id="mMes"><option value="">Todos os meses</option><option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option><option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option><option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select></label>
     <label class="naoConf">Mostrar<select id="mTipo"><option value="">Tudo</option><option value="at">Recebimentos</option><option value="sai">Saídas</option></select></label>
     <label>Profissional<select id="mProf"></select></label>
     <label>Documento<select id="mRec"><option value="">Todos</option><option value="nenhum">Sem documento</option><option value="emitido">Com documento</option><option value="recibo">Recibo</option><option value="nfe">NF-e</option></select></label>
@@ -244,12 +245,12 @@ body.travado{overflow:hidden}body.conf .naoConf{display:none!important}body.trav
 
 <!-- RELATÓRIOS -->
 <style>
-.kpis{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));margin:16px 0}
+.kpis{display:grid;gap:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));margin:16px 0}
 html{scroll-padding-top:64px}
-@media(max-width:600px){.kpis b{font-size:19px}}
-.kpis div{background:var(--bg);padding:14px}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpis div{padding:12px}.kpis b{font-size:16px!important}}
+.kpis div{background:var(--bg);padding:14px 16px;box-shadow:0 0 0 .5px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
 .kpis div.hl{background:var(--field);color:#fff}
-.kpis b{display:block;font-family:Quicksand,sans-serif;font-size:23px;font-variant-numeric:tabular-nums}
+.kpis b{display:block;font-family:Quicksand,sans-serif;font-size:clamp(18px,1.6vw,22px);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .bars{display:grid;gap:8px;margin:12px 0 20px}
 .bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
 .bar .t{height:22px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}
@@ -316,12 +317,6 @@ html{scroll-padding-top:64px}
         <div class="grid"><label>Telefone<input id="cfTel" inputmode="tel"></label><label>E-mail<input id="cfEmail" type="email"></label><label>Site / Instagram<input id="cfSite"></label><label>Responsável técnico<input id="cfResp"></label><label>Registro do responsável<input id="cfReg" placeholder="Ex.: CRO-RO 1234"></label></div>
         <div class="row soAdm"><button class="pri">Salvar dados da clínica</button><span id="cfMsg" class="muted"></span></div>
       </form>
-    </div>
-    <div class="card">
-      <h3>Pacientes atendidos</h3><p class="muted" style="margin:0 0 8px">Montado a partir dos recebimentos lançados; não precisa cadastrar.</p>
-      <div class="grid" style="margin-bottom:8px"><label>Buscar paciente<input id="cBusca" placeholder="Nome do paciente ou do responsável"></label><label>Atendidos no mês<input type="month" id="cMes"></label></div>
-      <div id="cResumo" class="muted" style="margin-bottom:6px"></div>
-      <div class="scroll"><table class="stack"><thead><tr><th>Paciente</th><th>Responsável</th><th class="n" id="cAtTh">Recebimentos</th><th></th></tr></thead><tbody id="tCli"></tbody></table></div>
     </div>
     <div class="card">
       <h3>Profissionais</h3><p class="muted" style="margin:0">A porcentagem é o que o profissional repassa à clínica.</p><p class="muted soAdmMsg hide" style="margin:6px 0 0">Somente o administrador cadastra profissionais e taxas.</p>
@@ -720,11 +715,34 @@ function editarSaida(id){
   $('sTitle').textContent='Editar saída de '+dataBR(s.data);$('sSave').textContent='Salvar alterações';$('sCancel').classList.remove('hide');location.hash='saida';
 }
 
+/* ================= ano de trabalho ================= */
+const ANO=()=>$('exAno').value;
+const NOMES_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const noAno=d=>!ANO()||String(d||'').startsWith(ANO());
+const noPer=(d,mm)=>noAno(d)&&(!mm||String(d||'').slice(5,7)===mm);
+const perTxt=mm=>(mm?NOMES_MES[+mm-1]+' de ':'')+(ANO()?(mm?'':'Ano ')+ANO():'todos os anos');
+function preencherAnos(){
+  const sel=$('exAno'),atual=sel.options.length?sel.value:hoje().slice(0,4);
+  const anos=new Set([hoje().slice(0,4)]);
+  [...S.lancamentos,...S.saidas].forEach(x=>{const a=String(x.data||'').slice(0,4);if(/^\d{4}$/.test(a))anos.add(a)});
+  sel.innerHTML=[...anos].sort().reverse().map(a=>`<option value="${a}">${a}</option>`).join('')+'<option value="">Todos os anos</option>';
+  sel.value=[...sel.options].some(o=>o.value===atual)?atual:hoje().slice(0,4);
+}
+function aplicarAno(){
+  const a=ANO(),h=hoje(),cur=a===h.slice(0,4);
+  $('mMes').value=cur?h.slice(5,7):'';
+  $('fxHAno').value=a;
+  if(a){$('rAno').value=a;$('rMes').value=a+'-'+(cur?h.slice(5,7):'12');$('rDe').value=a+'-01-01';$('rAte').value=cur?h:a+'-12-31';if($('rPer').value==='tudo')$('rPer').value='ano'}
+  else $('rPer').value='tudo';
+  renderTudo();
+}
+$('exAno').addEventListener('change',aplicarAno);
+
 /* ================= movimento ================= */
 function renderMov(){
   const mes=$('mMes').value,tp=$('mTipo').value,pf=$('mProf').value,rc=$('mRec').value,q=norm($('mBusca').value);
-  const at=tp==='sai'?[]:S.lancamentos.filter(l=>(!mes||String(l.data).startsWith(mes))&&(!pf||l.profId===pf)&&docOk(rc,l)&&(!q||norm([l.cli,l.resp,l.obs,profNome(l.profId)].join(' ')).includes(q))).map(l=>({t:'at',d:l.data,c:l.criadoEm,o:l}));
-  const sa=(tp==='at'||pf||rc)?[]:S.saidas.filter(s=>(!mes||String(s.data).startsWith(mes))&&(!q||norm([s.descricao,s.categoria,s.fornecedor,s.obs,s.cartao].join(' ')).includes(q))).map(s=>({t:'sai',d:s.data,c:s.criadoEm,o:s}));
+  const at=tp==='sai'?[]:S.lancamentos.filter(l=>noPer(l.data,mes)&&(!pf||l.profId===pf)&&docOk(rc,l)&&(!q||norm([l.cli,l.resp,l.obs,profNome(l.profId)].join(' ')).includes(q))).map(l=>({t:'at',d:l.data,c:l.criadoEm,o:l}));
+  const sa=(tp==='at'||pf||rc)?[]:S.saidas.filter(s=>noPer(s.data,mes)&&(!q||norm([s.descricao,s.categoria,s.fornecedor,s.obs,s.cartao].join(' ')).includes(q))).map(s=>({t:'sai',d:s.data,c:s.criadoEm,o:s}));
   const ls=[...at,...sa].sort((a,b)=>String(b.d).localeCompare(String(a.d))||(b.c||0)-(a.c||0));
   let ent=0,cl=0,sai=0,semRec=0;const fm=fechadosMap();
   $('mBody').innerHTML=ls.map(({t,o})=>{
@@ -738,7 +756,7 @@ function renderMov(){
     <td>${httpsUrl(o.nfUrl)?`<a href="${esc(o.nfUrl)}" target="_blank" rel="noopener">Ver nota</a>`:'<span class="muted">Sem nota</span>'}</td>
     <td>${o.status==='pendente'?`<button class="sm" data-spagar="${esc(o.id)}">A pagar → pago</button>`:'Pago'}</td>
     <td><div class="row"><button class="sm" data-sedit="${esc(o.id)}">Editar</button><button class="sm del" data-sdel="${esc(o.id)}">Excluir</button></div></td></tr>`}).join('')||'<tr><td colspan="11" class="muted">Nenhum lançamento neste filtro.</td></tr>';
-  $('mResumo').textContent=`${ls.length} lançamento(s) · Recebimentos ${brl(ent)} · Clínica ${brl(cl)} · Saídas do mês ${brl(sai)} · Saldo ${brl(cl-sai)}`+(semRec?` · ${semRec} sem documento`:'');
+  $('mResumo').textContent=`${perTxt(mes)}: ${ls.length} lançamento(s) · Recebimentos ${brl(ent)} · Clínica ${brl(cl)} · Saídas ${brl(sai)} · Saldo ${brl(cl-sai)}`+(semRec?` · ${semRec} sem documento`:'');
 }
 ['mMes','mTipo','mProf','mRec','mBusca'].forEach(i=>$(i).addEventListener('input',renderMov));
 $('mBody').addEventListener('click',async e=>{
@@ -1069,13 +1087,6 @@ const ehAdm=()=>!!(usuario&&(usuario.perfil?usuario.perfil==='admin':usuario.adm
 const acoes=(col,id)=>(col==='profissionais'||col==='taxas')&&!ehAdm()?'':`<div class="row"><button class="sm" data-ed="${col}" data-id="${esc(id)}">Editar</button><button class="sm del" data-rm="${col}" data-id="${esc(id)}">Excluir</button></div>`;
 function renderCad(){
   carregarCfg();
-  const q=norm($('cBusca').value),mes=$('cMes').value,pacs=new Map();
-  [...S.lancamentos].sort((a,b)=>String(a.data).localeCompare(String(b.data))).forEach(l=>{if(!l.cli||(mes&&!String(l.data).startsWith(mes)))return;const k=norm(l.cli);
-    const x=pacs.get(k)||{nome:l.cli,resp:new Set(),n:0,v:0,ult:''};x.nome=l.cli;if(l.resp)x.resp.add(l.resp);x.n++;x.v=r2(x.v+calcFicha(l).base);if(l.data>x.ult)x.ult=l.data;pacs.set(k,x)});
-  const lista=[...pacs.values()].filter(x=>!q||norm(x.nome+' '+[...x.resp].join(' ')).includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
-  $('cAtTh').textContent=mes?'Recebimentos no mês':'Recebimentos';
-  $('cResumo').textContent=`${lista.length} paciente(s)`+(mes?' atendido(s) no mês':'');
-  $('tCli').innerHTML=lista.map(x=>`<tr><td>${esc(x.nome)}</td><td>${[...x.resp].map(esc).join('<br>')}</td><td class="n">${x.n} · ${brl(x.v)}<div class="muted">último ${dataBR(x.ult)}</div></td><td><button class="sm" data-fichas="${esc(x.nome)}">Ver recebimentos</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nenhum paciente encontrado.</td></tr>';
   $('tProf').innerHTML=[...S.profissionais].sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>`<tr><td>${esc(p.nome)}${p.profissao||p.registro||p.cpf?`<div class="muted">${esc([p.profissao,p.registro,p.cpf&&'CPF '+p.cpf].filter(Boolean).join(' · '))}</div>`:''}</td><td>${esc(p.esp)}</td><td>${esc(p.contato)}</td><td class="n">${pctTxt(pctInfo(p.id,hoje()).pct)}<div class="muted">${pctHist(p).length>1?'Histórico: '+pctHist(p).map(h=>`${pctTxt(h.pct)} desde ${desdeTxt(h.desde)}`).join(' → ')+'<br>':''}${taxasDa(p.id,'Cartão de crédito').length+taxasDa(p.id,'Cartão de débito').length?'máquina cadastrada':'máquina sem taxas'}${temDireito(p.id,hoje())?' · com direito à antecipação'+(taxaAntecip(p.id,hoje())?' ('+pctTxt(taxaAntecip(p.id,hoje()))+' a.m.)':' (sem taxa cadastrada)'):' · sem direito à antecipação'}${antecipaHist(p).length>1?'<br>Antecipação: '+antecipaHist(p).map(h=>`${h.valor==='sim'?'com direito':'sem direito'} desde ${desdeTxt(h.desde)}${h.desde>hoje()?' (agendado)':''}`).join(' → '):''}</div></td><td><div class="row"><button class="sm" data-maq="${esc(p.id)}">Taxas da máquina</button>${acoes('profissionais',p.id)}</div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Cadastre o primeiro profissional.</td></tr>';
   if(document.activeElement!==$('tAntPct')&&document.activeElement!==$('tAntDesde'))carregarAntecip();
   const maq=$('tMaq').value,linhasTx=[{n:'Pix',p:0},{n:'Transferência',p:0},{n:'Cartão de débito',p:0},...Array.from({length:12},(_,i)=>({n:'Cartão de crédito',p:i+1}))];
@@ -1085,7 +1096,6 @@ function renderCad(){
     const hist=lista.length>1||(t&&t.desde)?`<div class="muted">${lista.map(x=>`${x===t?'<b>':''}${pctTxt(x.pct)} desde ${desdeTxt(x.desde)}${x===t?'</b>':''}${x.desde>h?' (agendada)':''}`).join(' → ')}</div>`:'';
     return`<tr><td>${esc(n)}</td><td>${p?p+'x':'—'}</td><td class="n">${t?pctTxt(t.pct):`<span class="muted">${p>1?'usa a de 1x':ehCartao(n)?'não cadastrada':'sem taxa (0%)'}</span>`}${hist}</td><td class="n">${pctTxt(r2(mdr))}${ap?`<div class="muted">antecipado: ${pctTxt(r2(custo))}</div>`:''}</td><td>${ehAdm()?`<div class="row"><button class="sm" data-taxa="${esc(n)}" data-p="${p}">${t?'Alterar taxa':'Definir taxa'}</button>${t?`<button class="sm del" data-rm="taxas" data-id="${esc(t.id)}">Excluir</button>`:''}</div>`:''}</td></tr>`}).join('');
 }
-['cBusca','cMes'].forEach(i=>$(i).addEventListener('input',renderCad));
 $('tMaq').addEventListener('change',()=>{edit.taxas=null;renderCad();carregarAntecip()});
 function carregarAntecip(){const id=$('tMaq').value,c=antecipCfg(id,hoje()),l=antecipLista(id).sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
   $('tAntPct').value=c&&+c.pct?numTxt(c.pct):'';$('tAntDesde').value=hoje();$('tAntMsg').textContent='';
@@ -1103,7 +1113,6 @@ $('v-cadastros').addEventListener('click',async e=>{
   if(b.dataset.maq){$('tMaq').value=b.dataset.maq;edit.taxas=null;renderCad();$('tMaq').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.taxa){$('tNome').value=b.dataset.taxa;$('tParc').value=+b.dataset.p>1?b.dataset.p:'';tParcVis();edit.taxas=null;$('tDesde').value=hoje();
     {const ti=taxasDa($('tMaq').value,b.dataset.taxa).filter(x=>+b.dataset.p>1?+x.parcelas===+b.dataset.p:!(+x.parcelas>1)),v=vigente(ti,hoje());$('tTx').value=v?numTxt(v.pct)||'0':''}$('fTaxa').scrollIntoView({behavior:'smooth',block:'center'});$('tTx').focus();return}
-  if(b.dataset.fichas){$('mBusca').value=b.dataset.fichas;$('mMes').value=$('cMes').value;$('mTipo').value='at';$('mProf').value='';$('mRec').value='';location.hash='movimento';return}
   if(b.dataset.ed){const x=S[b.dataset.ed].find(y=>y.id===b.dataset.id);if(x)C[b.dataset.ed].carregar(x)}
   if(b.dataset.rm){const col=b.dataset.rm,x=S[col].find(y=>y.id===b.dataset.id);if(!x)return;
     let aviso=`Excluir "${x.nome||x.proc}"?`;
@@ -1126,13 +1135,13 @@ $('dCopy').onclick=async()=>{const t=JSON.stringify(pacote());try{await navigato
 
 /* ================= início ================= */
 function renderTudo(){
-  preencherSelects();renderCad();renderDados();preview();
+  preencherAnos();preencherSelects();renderCad();renderDados();preview();
   if(!$('v-movimento').classList.contains('hide'))renderMov();
   if(!$('v-relatorios').classList.contains('hide'))renderRel();
   if(!$('v-fechamento').classList.contains('hide'))renderFech();
 }
 const h=hoje();
-$('mMes').value=h.slice(0,7);$('fxFim').value=h;$('fxHAno').value=h.slice(0,4);$('rMes').value=h.slice(0,7);$('rAno').value=h.slice(0,4);$('rDe').value=h.slice(0,8)+'01';$('rAte').value=h;
+$('mMes').value=h.slice(5,7);$('fxFim').value=h;$('fxHAno').value=h.slice(0,4);$('rMes').value=h.slice(0,7);$('rAno').value=h.slice(0,4);$('rDe').value=h.slice(0,8)+'01';$('rAte').value=h;
 limparFicha();limparSaida();rota();
 
 /* ================= login ================= */
